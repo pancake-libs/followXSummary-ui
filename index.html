@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>X 要約通知 アカウント管理</title>
+  <title>X インテリジェンス・リーダー＆管理</title>
   <style>
     :root {
-      --bg: #f5f7fb;
+      --bg: #f4f6fb;
       --surface: #ffffff;
-      --surface-subtle: #f0f4fa;
+      --surface-subtle: #eef2f8;
       --text: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
@@ -21,7 +21,15 @@
       --danger-soft: rgba(239, 68, 68, 0.12);
       --warning: #f59e0b;
       --warning-soft: rgba(245, 158, 11, 0.14);
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --rank-s: #e11d48;
+      --rank-s-soft: rgba(225, 29, 72, 0.12);
+      --rank-a: #d97706;
+      --rank-a-soft: rgba(217, 119, 6, 0.13);
+      --rank-b: #64748b;
+      --rank-b-soft: rgba(100, 116, 139, 0.14);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
       --radius: 16px;
       --radius-sm: 10px;
     }
@@ -34,6 +42,10 @@
         --text: #f1f5f9;
         --text-muted: #94a3b8;
         --border: #283548;
+        --rank-s: #fb7185;
+        --rank-a: #fbbf24;
+        --rank-b: #94a3b8;
+        --purple: #a78bfa;
         --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
       }
     }
@@ -48,28 +60,32 @@
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      line-height: 1.55;
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
     }
 
     .header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      max-width: 680px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 12px 16px 0;
+    }
+
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding-bottom: 10px;
     }
 
     .brand {
@@ -114,13 +130,47 @@
       flex-shrink: 0;
     }
 
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-tab {
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
     .container {
-      max-width: 680px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel.active {
+      display: flex;
     }
 
     .card {
@@ -135,7 +185,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
@@ -148,76 +199,256 @@
       gap: 8px;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .badge-warn {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    .badge-ok {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .form-grid {
+    .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
+      margin-bottom: 14px;
     }
 
-    @media (max-width: 540px) {
-      .form-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    .stat-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
     }
 
-    .field label {
-      font-size: 12px;
-      font-weight: 600;
+    .stat-label {
+      font-size: 11px;
       color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .exec-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .exec-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .exec-box li {
+      margin-bottom: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .view-Modes {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 680px) {
+      .filter-group {
+        width: 100%;
+        justify-content: stretch;
+      }
+      .filter-group > * {
+        flex: 1 1 140px;
+      }
     }
 
     input[type="text"],
     input[type="password"],
-    input[type="number"],
-    select {
+    input[type="search"],
+    select,
+    textarea {
       width: 100%;
-      padding: 11px 13px;
-      font-size: 15px;
+      padding: 9px 12px;
+      font-size: 14px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       background: var(--surface-subtle);
       color: var(--text);
       outline: none;
-      transition: border-color 0.15s, background-color 0.15s;
+      font-family: inherit;
     }
 
     input:focus,
-    select:focus {
+    select:focus,
+    textarea:focus {
       border-color: var(--primary);
       background: var(--surface);
     }
 
-    .hint {
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
       font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .rank-S {
+      background: var(--rank-s-soft);
+      color: var(--rank-s);
+    }
+
+    .rank-A {
+      background: var(--rank-a-soft);
+      color: var(--rank-a);
+    }
+
+    .rank-B {
+      background: var(--rank-b-soft);
+      color: var(--rank-b);
+    }
+
+    .badge-cat {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* テーブル表示 */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table.digest-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13.5px;
+    }
+
+    .digest-table th,
+    .digest-table td {
+      padding: 12px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .digest-table th {
+      background: var(--surface-subtle);
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-muted);
-      margin: 8px 0 0;
+      white-space: nowrap;
+    }
+
+    .digest-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .digest-table tr.selected-row {
+      background: var(--purple-soft);
+    }
+
+    .topic-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin: 0 0 4px;
+    }
+
+    .topic-why {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .topic-agent {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-size: 12px;
+    }
+
+    /* カード表示 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .topic-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topic-card.rank-border-S {
+      border-left: 4px solid var(--rank-s);
+    }
+
+    .topic-card.rank-border-A {
+      border-left: 4px solid var(--rank-a);
+    }
+
+    .topic-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -225,39 +456,34 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.08s, background-color 0.15s, opacity 0.15s;
       text-decoration: none;
       white-space: nowrap;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
     }
 
     .btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
-      transform: none;
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #ffffff;
+      color: #fff;
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
     }
 
     .btn-success {
       background: var(--success);
-      color: #ffffff;
+      color: #fff;
     }
 
     .btn-ghost {
@@ -269,29 +495,60 @@
     .btn-danger-ghost {
       background: transparent;
       color: var(--danger);
-      border-color: transparent;
-    }
-
-    .btn-danger-ghost:hover:not(:disabled) {
-      background: var(--danger-soft);
     }
 
     .btn-icon {
-      padding: 8px 10px;
-      min-width: 36px;
-      min-height: 36px;
+      padding: 7px 10px;
+      min-width: 34px;
     }
 
-    .btn-block {
-      width: 100%;
-      margin-top: 12px;
-      padding: 12px 16px;
-      font-size: 15px;
+    /* エージェント連携バー */
+    .agent-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--purple-soft);
+      border: 1px solid color-mix(in srgb, var(--purple) 30%, transparent);
+    }
+
+    .agent-bar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    /* アカウント管理 */
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.9fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     .account-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 10px;
     }
 
@@ -299,68 +556,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
+      gap: 8px;
+      padding: 11px 13px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--surface-subtle);
     }
 
     .account-main {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-
-    .account-info {
       min-width: 0;
       flex: 1;
     }
 
     .account-label {
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       margin: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .account-handle {
-      font-size: 13px;
-      color: var(--primary);
-      text-decoration: none;
-      display: inline-block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 100%;
-    }
-
-    .account-handle:hover {
-      text-decoration: underline;
-    }
-
-    .account-actions {
+    .account-sub {
       display: flex;
       align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 12px;
+    }
+
+    .account-handle {
+      color: var(--primary);
+      text-decoration: none;
     }
 
     .empty-state {
@@ -383,75 +610,6 @@
 
     .toggle-row:last-child {
       border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .toggle-label-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .toggle-label-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 2px 0 0;
-    }
-
-    .switch {
-      position: relative;
-      width: 46px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background-color: var(--border);
-      border-radius: 999px;
-      transition: 0.2s;
-    }
-
-    .slider::before {
-      position: absolute;
-      content: "";
-      height: 20px;
-      width: 20px;
-      left: 3px;
-      bottom: 3px;
-      background-color: #ffffff;
-      border-radius: 50%;
-      transition: 0.2s;
-    }
-
-    .switch input:checked + .slider {
-      background-color: var(--primary);
-    }
-
-    .switch input:checked + .slider::before {
-      transform: translateX(20px);
-    }
-
-    details summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 15px;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    details summary::-webkit-details-marker {
-      display: none;
     }
 
     .save-bar {
@@ -460,14 +618,12 @@
       right: 0;
       bottom: 0;
       z-index: 40;
-      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
       transform: translateY(120%);
-      transition: transform 0.22s ease;
+      transition: transform 0.2s ease;
     }
 
     .save-bar.visible {
@@ -475,43 +631,12 @@
     }
 
     .save-bar-inner {
-      max-width: 680px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .save-bar-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--warning);
-    }
-
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      z-index: 60;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      background: var(--text);
-      color: var(--surface);
-      box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      max-width: calc(100vw - 32px);
-      text-align: center;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
     }
 
     .modal-backdrop {
@@ -531,7 +656,7 @@
 
     .modal {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--surface);
@@ -541,177 +666,254 @@
       box-shadow: var(--shadow);
     }
 
-    .modal-title {
-      margin: 0 0 12px;
-      font-size: 17px;
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
       font-weight: 700;
+      background: var(--text);
+      color: var(--surface);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: calc(100vw - 32px);
+      text-align: center;
     }
 
-    .steps-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 13px;
-      margin-bottom: 14px;
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    .steps-box ol {
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
       margin: 6px 0 0;
-      padding-left: 20px;
-    }
-
-    .steps-box li {
-      margin-bottom: 4px;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .dispatch-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 10px;
-    }
-
-    .dispatch-row select {
-      flex: 1;
     }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
-      <div class="brand">
-        <div class="brand-icon">𝕏</div>
-        <div>
-          <h1 class="brand-title">X 要約通知 アカウント管理</h1>
-          <p class="brand-sub" id="statusSub">未接続（右上の設定から接続）</p>
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">𝕏</div>
+          <div>
+            <h1 class="brand-title">X インテリジェンス（Web完結版）</h1>
+            <p class="brand-sub" id="statusSub">未接続（右上の接続設定から開始）</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost btn-icon" id="reloadBtn" title="最新データを再読み込み">↻</button>
+          <button class="btn btn-ghost" id="openAuthBtn">⚙️ 接続設定</button>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="btn btn-ghost btn-icon" id="reloadBtn" title="最新データを再読み込み" aria-label="再読み込み">↻</button>
-        <button class="btn btn-ghost" id="openAuthBtn">⚙️ 接続設定</button>
-      </div>
+      <nav class="nav-tabs">
+        <button type="button" class="nav-tab active" data-tab="digestTab">📰 ダイジェスト閲覧（表・カード）</button>
+        <button type="button" class="nav-tab" data-tab="manageTab">
+          👤 監視アカウント管理
+          <span class="badge" id="accountCountBadge">0</span>
+        </button>
+      </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- アカウント追加カード -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">＋ アカウントを追加</h2>
-      </div>
-      <form id="addForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="newUsername">X ユーザーID または URL</label>
-            <input
-              id="newUsername"
-              type="text"
-              placeholder="例: @OpenAI または https://x.com/OpenAI"
-              autocapitalize="none"
-              autocorrect="off"
-              spellcheck="false"
-              required
-            />
+    <!-- ==================== タブ1: ダイジェスト閲覧 ==================== -->
+    <div id="digestTab" class="tab-panel active">
+      <section class="card">
+        <div class="card-header">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <h2 class="card-title">📅 日次ダイジェスト</h2>
+            <select id="dateSelect" style="width: auto; min-width: 160px;">
+              <option value="latest_digest.json">最新ダイジェスト</option>
+            </select>
           </div>
-          <div class="field">
-            <label for="newLabel">表示名（メモ・省略可）</label>
-            <input
-              id="newLabel"
-              type="text"
-              placeholder="例: OpenAI公式"
-            />
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <select id="dispatchHours" style="width: auto;">
+              <option value="24">直近24時間</option>
+              <option value="72">直近3日間</option>
+              <option value="168">直近7日間</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="runNowBtn">🚀 今すぐ収集・要約を実行</button>
           </div>
         </div>
-        <p class="hint">💡 スマホの X アプリで「共有 ＞ リンクをコピー」した URL をそのまま貼り付けても自動認識します。</p>
-        <button type="submit" class="btn btn-primary btn-block">リストに追加する</button>
-      </form>
-    </section>
 
-    <!-- 登録アカウント一覧カード -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">
-          監視中のアカウント
-          <span class="badge" id="accountCount">0件</span>
-        </h2>
-        <span class="badge badge-warn" id="dirtyBadge" style="display: none;">未保存</span>
-      </div>
-      <div id="accountList" class="account-list">
-        <div class="empty-state">右上の「⚙️ 接続設定」から GitHub トークンを設定すると一覧が表示されます。</div>
-      </div>
-    </section>
-
-    <!-- 取得・通知オプション -->
-    <section class="card">
-      <details>
-        <summary>
-          <span>🔧 取得・通知オプション</span>
-          <span style="font-size: 12px; color: var(--text-muted);">タップで開閉 ▾</span>
-        </summary>
-        <div style="margin-top: 14px;">
-          <div class="toggle-row">
-            <div>
-              <p class="toggle-label-title">リプライ（返信）を含める</p>
-              <p class="toggle-label-desc">他ユーザーへの返信ポストも要約対象に含めます</p>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="optReplies" />
-              <span class="slider"></span>
-            </label>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">監視アカウント数</div>
+            <div class="stat-val" id="statAccounts">-</div>
           </div>
-          <div class="toggle-row">
-            <div>
-              <p class="toggle-label-title">リポスト（RT）を含める</p>
-              <p class="toggle-label-desc">通常のリポストも要約対象に含めます</p>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="optRetweets" />
-              <span class="slider"></span>
-            </label>
+          <div class="stat-box">
+            <div class="stat-label">厳選トピック / 取得数</div>
+            <div class="stat-val" id="statCurated">-</div>
           </div>
-          <div class="toggle-row">
-            <div>
-              <p class="toggle-label-title">投稿 0 件の日も通知する</p>
-              <p class="toggle-label-desc">新しい投稿がない日も生存確認メッセージを Discord に送ります</p>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="optNotifyEmpty" checked />
-              <span class="slider"></span>
-            </label>
+          <div class="stat-box">
+            <div class="stat-label">重要度内訳 (S / A / B)</div>
+            <div class="stat-val" id="statRanks">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">AIノイズ自動除外</div>
+            <div class="stat-val" id="statNoise">-</div>
           </div>
         </div>
-      </details>
-    </section>
 
-    <!-- 今すぐテスト実行カード -->
-    <section class="card">
-      <div class="card-header" style="margin-bottom: 6px;">
-        <h2 class="card-title">🚀 今すぐ要約を Discord に送る</h2>
+        <div class="exec-box" id="execSummaryBox">
+          <strong>🔥 今日のエグゼクティブ・サマリー</strong>
+          <ul id="execList">
+            <li>データを読み込んでいます...</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 後続AIエージェント連携バー -->
+      <div class="agent-bar">
+        <div>
+          <div class="agent-bar-title">🤖 後続エージェント深掘り連携（選択中: <span id="selectedCount">0</span>件）</div>
+          <div style="font-size: 12px; color: var(--text-muted);">重要トピックを選択して、Antigravity・Claude・ChatGPT 用の調査指示プロンプトや構造化JSONを1タップ出力できます。</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-ghost" id="selectSRankBtn">★ Sランクを一括選択</button>
+          <button type="button" class="btn btn-purple" id="copyAgentPromptBtn">🤖 分析依頼プロンプトをコピー</button>
+          <button type="button" class="btn btn-ghost" id="copyJsonBtn">📦 JSONコピー</button>
+        </div>
       </div>
-      <p class="hint" style="margin-top: 0;">定時（毎朝 07:30）を待たずに、GitHub Actions を手動起動して Discord に通知を送ります。</p>
-      <div class="dispatch-row">
-        <select id="dispatchHours" aria-label="対象期間">
-          <option value="24">直近 24 時間の投稿</option>
-          <option value="72">直近 3 日間（72時間）の投稿</option>
-          <option value="168">直近 7 日間（168時間）の投稿</option>
-        </select>
-        <button type="button" class="btn btn-ghost" id="runNowBtn">今すぐ実行</button>
-      </div>
-    </section>
+
+      <!-- 表示切替＆フィルタ＆本体 -->
+      <section class="card">
+        <div class="toolbar" style="margin-bottom: 14px;">
+          <div class="view-Modes">
+            <button type="button" class="view-btn active" data-view="table">📋 表ビュー</button>
+            <button type="button" class="view-btn" data-view="cards">🔥 カード</button>
+            <button type="button" class="view-btn" data-view="category">🏷 カテゴリ別</button>
+          </div>
+          <div class="filter-group">
+            <select id="filterRank" style="width: auto;">
+              <option value="ALL">重要度: すべて</option>
+              <option value="S">S（必読）のみ</option>
+              <option value="SA">S + A（注目以上）</option>
+            </select>
+            <select id="filterCategory" style="width: auto;">
+              <option value="ALL">カテゴリ: すべて</option>
+            </select>
+            <input type="search" id="searchDigest" placeholder="🔍 キーワード・@IDで検索" style="max-width: 220px;" />
+          </div>
+        </div>
+
+        <div id="digestContent">
+          <div class="empty-state">右上の「⚙️ 接続設定」から GitHub トークンを設定するとダイジェストが表示されます。</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== タブ2: アカウント管理（50〜100人対応） ==================== -->
+    <div id="manageTab" class="tab-panel">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">＋ アカウントを追加</h2>
+          <button type="button" class="btn btn-ghost" id="toggleBulkBtn">📥 複数アカウントを一括貼り付け追加</button>
+        </div>
+
+        <form id="addForm">
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="newUsername">X ユーザーID または プロフィールURL</label>
+              <input id="newUsername" type="text" placeholder="例: @OpenAI または https://x.com/OpenAI" autocapitalize="none" autocorrect="off" required />
+            </div>
+            <div class="field">
+              <label for="newLabel">表示名（省略時はIDと同じ）</label>
+              <input id="newLabel" type="text" placeholder="例: OpenAI公式" />
+            </div>
+            <div class="field">
+              <label for="newCategory">カテゴリ</label>
+              <select id="newCategory">
+                <option value="AI・技術">AI・技術</option>
+                <option value="投資・市場">投資・市場</option>
+                <option value="Web3・暗号資産">Web3・暗号資産</option>
+                <option value="ビジネス・教養">ビジネス・教養</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px;">＋ リストに追加する</button>
+        </form>
+
+        <!-- 50〜100人向け一括追加ボックス -->
+        <div id="bulkBox" style="display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <div class="field">
+            <label for="bulkTextarea">1行に1件ずつ入力（`@ID` または `https://x.com/ID`、カンマ区切りで `@ID, 表示名, カテゴリ` も可）</label>
+            <textarea id="bulkTextarea" rows="6" placeholder="@sama, Sam Altman, AI・技術&#10;https://x.com/karpathy&#10;@elonmusk"></textarea>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; margin-top: 10px;">
+            <select id="bulkDefaultCat" style="max-width: 200px;">
+              <option value="AI・技術">既定カテゴリ: AI・技術</option>
+              <option value="投資・市場">既定カテゴリ: 投資・市場</option>
+              <option value="Web3・暗号資産">既定カテゴリ: Web3・暗号資産</option>
+              <option value="ビジネス・教養">既定カテゴリ: ビジネス・教養</option>
+              <option value="その他">既定カテゴリ: その他</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="runBulkAddBtn">まとめて追加する</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            監視中のアカウント一覧
+            <span class="badge" id="accountCount">0件</span>
+          </h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select id="filterAccCat" style="width: auto;">
+              <option value="ALL">全カテゴリ</option>
+              <option value="AI・技術">AI・技術</option>
+              <option value="投資・市場">投資・市場</option>
+              <option value="Web3・暗号資産">Web3・暗号資産</option>
+              <option value="ビジネス・教養">ビジネス・教養</option>
+              <option value="その他">その他</option>
+            </select>
+            <input type="search" id="searchAcc" placeholder="🔍 アカウント検索" style="width: 180px;" />
+          </div>
+        </div>
+        <div id="accountList" class="account-list"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title" style="margin-bottom: 10px;">🔧 収集・通知オプション</h2>
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">リプライ（返信）を含める</div>
+            <div class="hint" style="margin: 0;">他ユーザーへの返信ポストも収集対象に含めます</div>
+          </div>
+          <input type="checkbox" id="optReplies" style="width: 20px; height: 20px;" />
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">リポスト（RT）を含める</div>
+            <div class="hint" style="margin: 0;">通常のリポストも収集対象に含めます</div>
+          </div>
+          <input type="checkbox" id="optRetweets" style="width: 20px; height: 20px;" />
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">Discord にも見出し通知を送る（任意）</div>
+            <div class="hint" style="margin: 0;">オフなら Discord を一切使わず Web / Notion だけで完結します</div>
+          </div>
+          <input type="checkbox" id="optDiscord" style="width: 20px; height: 20px;" />
+        </div>
+      </section>
+    </div>
   </main>
 
-  <!-- 画面下部の未保存バー -->
+  <!-- 未保存バー -->
   <div class="save-bar" id="saveBar">
     <div class="save-bar-inner">
-      <span class="save-bar-text">● 未保存の変更があります</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--warning);">● アカウント設定に未保存の変更があります</span>
       <div style="display: flex; gap: 8px;">
         <button type="button" class="btn btn-ghost" id="discardBtn">戻す</button>
         <button type="button" class="btn btn-success" id="saveBtn">GitHub に保存して反映</button>
@@ -719,21 +921,31 @@
     </div>
   </div>
 
-  <!-- 編集モーダル -->
+  <!-- アカウント編集モーダル -->
   <div class="modal-backdrop" id="editModal">
-    <div class="modal" role="dialog" aria-modal="true">
-      <h3 class="modal-title">アカウントを編集</h3>
+    <div class="modal">
+      <h3 style="margin: 0 0 14px;">アカウントを編集</h3>
       <form id="editForm">
         <input type="hidden" id="editIndex" />
-        <div class="field" style="margin-bottom: 12px;">
-          <label for="editUsername">X ユーザーID または URL</label>
-          <input id="editUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" required />
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="editUsername">X ユーザーID</label>
+          <input id="editUsername" type="text" required />
         </div>
-        <div class="field">
+        <div class="field" style="margin-bottom: 10px;">
           <label for="editLabel">表示名</label>
           <input id="editLabel" type="text" required />
         </div>
-        <div class="modal-footer">
+        <div class="field">
+          <label for="editCategory">カテゴリ</label>
+          <select id="editCategory">
+            <option value="AI・技術">AI・技術</option>
+            <option value="投資・市場">投資・市場</option>
+            <option value="Web3・暗号資産">Web3・暗号資産</option>
+            <option value="ビジネス・教養">ビジネス・教養</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
           <button type="button" class="btn btn-ghost" id="cancelEditBtn">キャンセル</button>
           <button type="submit" class="btn btn-primary">更新する</button>
         </div>
@@ -741,34 +953,25 @@
     </div>
   </div>
 
-  <!-- GitHub 接続設定モーダル -->
+  <!-- 接続設定モーダル -->
   <div class="modal-backdrop" id="authModal">
-    <div class="modal" role="dialog" aria-modal="true">
-      <h3 class="modal-title">GitHub 接続設定（初回のみ）</h3>
-      <div class="steps-box">
-        <strong>🔑 トークンの作り方（約1分）</strong>
-        <ol>
-          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600;">GitHub トークン作成画面</a> を開く</li>
-          <li>Token name に <code>x-digest-ui</code> 等を入力</li>
-          <li>Repository access で <strong>Only select repositories</strong> を選び <code>followXSummary</code> を選択</li>
-          <li>Permissions ＞ Repository permissions で <strong>Contents: Read and write</strong>（手動実行も使う場合は <strong>Actions: Read and write</strong> も）を選択して発行</li>
-        </ol>
-      </div>
+    <div class="modal">
+      <h3 style="margin: 0 0 12px;">GitHub 接続設定</h3>
       <form id="authForm">
-        <div class="field" style="margin-bottom: 12px;">
-          <label for="repoInput">リポジトリ（オーナー名/リポジトリ名）</label>
-          <input id="repoInput" type="text" value="pancake-libs/followXSummary" autocapitalize="none" autocorrect="off" required />
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="repoInput">非公開データリポジトリ</label>
+          <input id="repoInput" type="text" value="pancake-libs/followXSummary" required />
         </div>
-        <div class="field" style="margin-bottom: 12px;">
-          <label for="branchInput">ブランチ名</label>
-          <input id="branchInput" type="text" value="main" autocapitalize="none" autocorrect="off" required />
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="branchInput">ブランチ</label>
+          <input id="branchInput" type="text" value="main" required />
         </div>
         <div class="field">
-          <label for="tokenInput">GitHub Personal Access Token</label>
-          <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" required />
+          <label for="tokenInput">GitHub Personal Access Token (Contents & Actions: Read/Write)</label>
+          <input id="tokenInput" type="password" placeholder="github_pat_..." required />
         </div>
-        <p class="hint">※ トークンはお使いのスマホ・PCブラウザ内（localStorage）にのみ保存され、GitHub 公式 API 以外へは一切送信されません。</p>
-        <div class="modal-footer" style="justify-content: space-between; flex-wrap: wrap;">
+        <p class="hint">※ トークンはこのブラウザ内の localStorage にのみ保存されます。</p>
+        <div style="display: flex; justify-content: space-between; margin-top: 16px; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="btn btn-danger-ghost" id="clearAuthBtn">保存情報を消去</button>
           <div style="display: flex; gap: 8px;">
             <button type="button" class="btn btn-ghost" id="closeAuthBtn">閉じる</button>
@@ -784,12 +987,15 @@
   <script>
     const STORAGE_KEY = 'x_digest_admin_auth_v1';
     const CONFIG_PATH = '01_Source/config.json';
+    const DATA_DIR = '04_Output/Data';
     const WORKFLOW_FILE = 'daily-x-digest.yml';
 
     let fullConfig = null;
     let originalSnapshot = '';
-    let currentSha = '';
-    let isSaving = false;
+    let currentConfigSha = '';
+    let currentDigest = null;
+    let currentView = 'table';
+    let selectedIndices = new Set();
 
     const el = (id) => document.getElementById(id);
 
@@ -797,24 +1003,33 @@
       const t = el('toast');
       t.textContent = msg;
       t.classList.add('show');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.remove('show'), 3000);
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove('show'), 3200);
     }
 
     function getAuth() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (!parsed.repo || !parsed.token) return null;
-        return {
-          repo: parsed.repo.trim(),
-          branch: (parsed.branch || 'main').trim(),
-          token: parsed.token.trim(),
-        };
+        const p = JSON.parse(raw);
+        if (!p.repo || !p.token) return null;
+        return { repo: p.repo.trim(), branch: (p.branch || 'main').trim(), token: p.token.trim() };
       } catch {
         return null;
       }
+    }
+
+    function decodeBase64Utf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function encodeBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
     }
 
     function parseXUsername(input) {
@@ -823,42 +1038,19 @@
       try {
         if (/^https?:\/\//i.test(s)) {
           const u = new URL(s);
-          const host = u.hostname.replace(/^www\./i, '').toLowerCase();
-          if (host === 'x.com' || host === 'twitter.com' || host === 'mobile.twitter.com') {
-            const seg = u.pathname.split('/').filter(Boolean)[0] || '';
-            s = seg;
+          const h = u.hostname.replace(/^www\./i, '').toLowerCase();
+          if (h === 'x.com' || h === 'twitter.com' || h === 'mobile.twitter.com') {
+            s = u.pathname.split('/').filter(Boolean)[0] || '';
           }
         }
-      } catch {
-        // URL でない場合はそのまま扱う
-      }
+      } catch {}
       s = s.replace(/^@+/, '').split(/[/?#&\s]/)[0].trim();
-      if (!/^[A-Za-z0-9_]{1,15}$/.test(s)) {
-        return null;
-      }
-      return s;
-    }
-
-    function decodeBase64Utf8(b64) {
-      const clean = b64.replace(/\s/g, '');
-      const bin = atob(clean);
-      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-      return new TextDecoder('utf-8').decode(bytes);
-    }
-
-    function encodeBase64Utf8(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
-      }
-      return btoa(bin);
+      return /^[A-Za-z0-9_]{1,15}$/.test(s) ? s : null;
     }
 
     async function githubRequest(path, options = {}) {
       const auth = getAuth();
-      if (!auth) throw new Error('GitHub 接続設定が未入力です');
-
+      if (!auth) throw new Error('未接続です');
       const res = await fetch(`https://api.github.com${path}`, {
         ...options,
         cache: 'no-store',
@@ -869,182 +1061,487 @@
           ...(options.headers || {}),
         },
       });
-
       if (res.status === 204) return null;
       const text = await res.text();
       let data = null;
-      try {
-        data = text ? JSON.parse(text) : null;
-      } catch {
-        data = { message: text };
-      }
-
+      try { data = text ? JSON.parse(text) : null; } catch { data = { message: text }; }
       if (!res.ok) {
-        if (res.status === 401) throw new Error('トークンが無効または期限切れです（401）');
-        if (res.status === 403) throw new Error('権限が不足しています。Contents（またはActions）の Read and write 権限を確認してください（403）');
-        if (res.status === 404) throw new Error('リポジトリまたは設定ファイルが見つかりません（404）');
-        if (res.status === 409) throw new Error('他で更新があったため競合しました。再読み込みしてください（409）');
         throw new Error((data && data.message) || `GitHub API エラー (${res.status})`);
       }
       return data;
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // タブ切替
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        el(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ビュー切替
+    document.querySelectorAll('.view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.dataset.view;
+        renderDigestItems();
+      });
+    });
+
+    function getFilteredItems() {
+      if (!currentDigest || !Array.isArray(currentDigest.items)) return [];
+      const rankF = el('filterRank').value;
+      const catF = el('filterCategory').value;
+      const q = el('searchDigest').value.trim().toLowerCase();
+
+      return currentDigest.items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (rankF === 'S' && item.importance !== 'S') return false;
+          if (rankF === 'SA' && item.importance !== 'S' && item.importance !== 'A') return false;
+          if (catF !== 'ALL' && item.category !== catF) return false;
+          if (q) {
+            const hay = `${item.title} ${item.summary} ${item.why_it_matters || ''} ${item.username} ${item.label || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+    }
+
+    function updateSelectedCount() {
+      el('selectedCount').textContent = String(selectedIndices.size);
+    }
+
+    function renderDigestHeader() {
+      if (!currentDigest) return;
+      const st = currentDigest.stats || {};
+      el('statAccounts').textContent = `${st.monitored_accounts ?? '-'}人`;
+      el('statCurated').textContent = `${st.curated_count ?? 0}件 / ${st.total_fetched ?? 0}件`;
+      el('statRanks').textContent = `${st.s_count ?? 0} / ${st.a_count ?? 0} / ${st.b_count ?? 0}`;
+      el('statNoise').textContent = `${st.noise_filtered ?? 0}件カット`;
+
+      const execUl = el('execList');
+      execUl.innerHTML = '';
+      const pts = currentDigest.executive_summary || [];
+      if (pts.length === 0) {
+        execUl.innerHTML = '<li>要点データなし</li>';
+      } else {
+        pts.forEach((p) => {
+          const li = document.createElement('li');
+          li.textContent = p;
+          execUl.appendChild(li);
+        });
+      }
+
+      // カテゴリ選択肢更新
+      const cats = Array.from(new Set((currentDigest.items || []).map((i) => i.category).filter(Boolean)));
+      const catSel = el('filterCategory');
+      const prev = catSel.value;
+      catSel.innerHTML = '<option value="ALL">カテゴリ: すべて</option>';
+      cats.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        catSel.appendChild(opt);
+      });
+      if (cats.includes(prev)) catSel.value = prev;
+    }
+
+    function renderDigestItems() {
+      const box = el('digestContent');
+      if (!currentDigest) {
+        box.innerHTML = '<div class="empty-state">ダイジェストデータがまだありません。「🚀 今すぐ収集・要約を実行」を押すと生成されます。</div>';
+        return;
+      }
+
+      const entries = getFilteredItems();
+      if (entries.length === 0) {
+        box.innerHTML = '<div class="empty-state">条件に一致するトピックがありません。</div>';
+        return;
+      }
+
+      if (currentView === 'table') {
+        let html = '<div class="table-wrap"><table class="digest-table"><thead><tr>' +
+          '<th style="width:36px;">選択</th><th>重要度</th><th>カテゴリ</th><th>見出し・要約・注目理由</th><th>投稿者</th><th>リンク</th>' +
+          '</tr></thead><tbody>';
+
+        entries.forEach(({ item, idx }) => {
+          const checked = selectedIndices.has(idx) ? 'checked' : '';
+          const rowCls = selectedIndices.has(idx) ? 'selected-row' : '';
+          const whyHtml = item.why_it_matters ? `<div class="topic-why">💡 ${escapeHtml(item.why_it_matters)}</div>` : '';
+          const agentHtml = item.agent_prompt ? `<div class="topic-agent">🤖 深掘り案: ${escapeHtml(item.agent_prompt)}</div>` : '';
+          const linkHtml = item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-icon">↗</a>` : '-';
+          html += `<tr class="${rowCls}">` +
+            `<td><input type="checkbox" data-idx="${idx}" class="row-check" ${checked} style="width:18px;height:18px;" /></td>` +
+            `<td><span class="badge rank-${escapeHtml(item.importance)}">${escapeHtml(item.importance)}</span></td>` +
+            `<td><span class="badge badge-cat">${escapeHtml(item.category)}</span></td>` +
+            `<td><p class="topic-title">${escapeHtml(item.title)}</p><div>${escapeHtml(item.summary)}</div>${whyHtml}${agentHtml}</td>` +
+            `<td style="white-space:nowrap;"><a href="https://x.com/${encodeURIComponent(item.username)}" target="_blank" rel="noopener" class="account-handle">@${escapeHtml(item.username)}</a><div class="hint">${escapeHtml(item.posted_at_jst || '')}</div></td>` +
+            `<td>${linkHtml}</td>` +
+            `</tr>`;
+        });
+        html += '</tbody></table></div>';
+        box.innerHTML = html;
+      } else if (currentView === 'cards') {
+        let html = '<div class="cards-grid">';
+        entries.forEach(({ item, idx }) => {
+          const checked = selectedIndices.has(idx) ? 'checked' : '';
+          const whyHtml = item.why_it_matters ? `<div class="topic-why">💡 ${escapeHtml(item.why_it_matters)}</div>` : '';
+          const agentHtml = item.agent_prompt ? `<div class="topic-agent">🤖 エージェント指示案: ${escapeHtml(item.agent_prompt)}</div>` : '';
+          html += `<div class="topic-card rank-border-${escapeHtml(item.importance)}">` +
+            `<div class="topic-card-top">` +
+              `<div style="display:flex;align-items:center;gap:8px;">` +
+                `<input type="checkbox" data-idx="${idx}" class="row-check" ${checked} style="width:18px;height:18px;" />` +
+                `<span class="badge rank-${escapeHtml(item.importance)}">重要度 ${escapeHtml(item.importance)}</span>` +
+                `<span class="badge badge-cat">${escapeHtml(item.category)}</span>` +
+              `</div>` +
+              `<div style="font-size:12px;color:var(--text-muted);">@${escapeHtml(item.username)} ・ ${escapeHtml(item.posted_at_jst || '')}</div>` +
+            `</div>` +
+            `<p class="topic-title" style="font-size:15px;">${escapeHtml(item.title)}</p>` +
+            `<div style="font-size:14px;">${escapeHtml(item.summary)}</div>` +
+            `${whyHtml}${agentHtml}` +
+            (item.url ? `<div><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="font-size:13px;color:var(--primary);font-weight:600;">元ポストを開く ↗</a></div>` : '') +
+            `</div>`;
+        });
+        html += '</div>';
+        box.innerHTML = html;
+      } else {
+        // カテゴリ別グルーピング
+        const groups = {};
+        entries.forEach((e) => {
+          const c = e.item.category || 'その他';
+          if (!groups[c]) groups[c] = [];
+          groups[c].push(e);
+        });
+        let html = '<div class="cards-grid">';
+        Object.keys(groups).forEach((cat) => {
+          html += `<div style="margin-top:6px;"><h3 style="margin:0 0 8px;font-size:15px;">🏷 ${escapeHtml(cat)}（${groups[cat].length}件）</h3><div class="cards-grid">`;
+          groups[cat].forEach(({ item, idx }) => {
+            const checked = selectedIndices.has(idx) ? 'checked' : '';
+            html += `<div class="topic-card rank-border-${escapeHtml(item.importance)}">` +
+              `<div class="topic-card-top">` +
+                `<label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" data-idx="${idx}" class="row-check" ${checked} /> <span class="badge rank-${escapeHtml(item.importance)}">${escapeHtml(item.importance)}</span> ${escapeHtml(item.title)}</label>` +
+                (item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--primary);">@${escapeHtml(item.username)} ↗</a>` : '') +
+              `</div>` +
+              `<div style="font-size:13.5px;">${escapeHtml(item.summary)}</div>` +
+              `</div>`;
+          });
+          html += '</div></div>';
+        });
+        html += '</div>';
+        box.innerHTML = html;
+      }
+
+      box.querySelectorAll('.row-check').forEach((cb) => {
+        cb.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.idx);
+          if (e.target.checked) selectedIndices.add(i);
+          else selectedIndices.delete(i);
+          updateSelectedCount();
+          if (currentView === 'table') renderDigestItems();
+        });
+      });
+    }
+
+    // アカウント管理描画
     function computeSnapshot(cfg) {
       if (!cfg) return '';
       return JSON.stringify({
         accounts: cfg.accounts || [],
         include_replies: !!(cfg.fetch && cfg.fetch.include_replies),
         include_retweets: !!(cfg.fetch && cfg.fetch.include_retweets),
-        notify_when_empty: cfg.notification ? cfg.notification.notify_when_empty !== false : true,
+        discord_enabled: !!(cfg.notification && cfg.notification.discord_enabled),
       });
     }
 
     function updateDirtyState() {
       const dirty = fullConfig ? computeSnapshot(fullConfig) !== originalSnapshot : false;
       el('saveBar').classList.toggle('visible', dirty);
-      el('dirtyBadge').style.display = dirty ? 'inline-flex' : 'none';
     }
 
-    function render() {
+    function renderAccounts() {
       if (!fullConfig) return;
-      const accounts = fullConfig.accounts || [];
-      el('accountCount').textContent = `${accounts.length}件`;
+      const all = fullConfig.accounts || [];
+      el('accountCount').textContent = `${all.length}件`;
+      el('accountCountBadge').textContent = String(all.length);
 
       el('optReplies').checked = !!(fullConfig.fetch && fullConfig.fetch.include_replies);
       el('optRetweets').checked = !!(fullConfig.fetch && fullConfig.fetch.include_retweets);
-      el('optNotifyEmpty').checked = fullConfig.notification ? fullConfig.notification.notify_when_empty !== false : true;
+      el('optDiscord').checked = !!(fullConfig.notification && fullConfig.notification.discord_enabled);
 
+      const catF = el('filterAccCat').value;
+      const q = el('searchAcc').value.trim().toLowerCase();
       const listEl = el('accountList');
       listEl.innerHTML = '';
 
-      if (accounts.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-state';
-        empty.textContent = '監視対象のアカウントがまだありません。上のフォームから追加してください。';
-        listEl.appendChild(empty);
+      const filtered = all
+        .map((acc, idx) => ({ acc, idx }))
+        .filter(({ acc }) => {
+          const c = acc.category || 'その他';
+          if (catF !== 'ALL' && c !== catF) return false;
+          if (q && !`${acc.username} ${acc.label || ''} ${c}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">該当するアカウントがありません。</div>';
       } else {
-        accounts.forEach((acc, idx) => {
-          const item = document.createElement('div');
-          item.className = 'account-item';
+        filtered.forEach(({ acc, idx }) => {
+          const div = document.createElement('div');
+          div.className = 'account-item';
+          const cat = acc.category || 'その他';
+          div.innerHTML = `
+            <div class="account-main">
+              <p class="account-label">${escapeHtml(acc.label || acc.username)}</p>
+              <div class="account-sub">
+                <a class="account-handle" href="https://x.com/${encodeURIComponent(acc.username)}" target="_blank" rel="noopener">@${escapeHtml(acc.username)}</a>
+                <span class="badge badge-cat" style="font-size:11px;padding:1px 6px;">${escapeHtml(cat)}</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="btn btn-ghost btn-icon" data-edit="${idx}" title="編集">✎</button>
+              <button type="button" class="btn btn-danger-ghost btn-icon" data-del="${idx}" title="削除">🗑</button>
+            </div>
+          `;
+          listEl.appendChild(div);
+        });
 
-          const main = document.createElement('div');
-          main.className = 'account-main';
+        listEl.querySelectorAll('[data-edit]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.edit);
+            const acc = fullConfig.accounts[idx];
+            el('editIndex').value = String(idx);
+            el('editUsername').value = `@${acc.username}`;
+            el('editLabel').value = acc.label || acc.username;
+            el('editCategory').value = acc.category || 'その他';
+            el('editModal').classList.add('open');
+          });
+        });
 
-          const avatar = document.createElement('div');
-          avatar.className = 'avatar';
-          avatar.textContent = (acc.username || '?').slice(0, 2).toUpperCase();
-
-          const info = document.createElement('div');
-          info.className = 'account-info';
-
-          const labelP = document.createElement('p');
-          labelP.className = 'account-label';
-          labelP.textContent = acc.label || acc.username;
-
-          const handleA = document.createElement('a');
-          handleA.className = 'account-handle';
-          handleA.href = `https://x.com/${encodeURIComponent(acc.username)}`;
-          handleA.target = '_blank';
-          handleA.rel = 'noopener noreferrer';
-          handleA.textContent = `@${acc.username}`;
-
-          info.appendChild(labelP);
-          info.appendChild(handleA);
-          main.appendChild(avatar);
-          main.appendChild(info);
-
-          const actions = document.createElement('div');
-          actions.className = 'account-actions';
-
-          const upBtn = document.createElement('button');
-          upBtn.type = 'button';
-          upBtn.className = 'btn btn-ghost btn-icon';
-          upBtn.textContent = '↑';
-          upBtn.title = '上へ移動';
-          upBtn.disabled = idx === 0;
-          upBtn.onclick = () => moveAccount(idx, -1);
-
-          const downBtn = document.createElement('button');
-          downBtn.type = 'button';
-          downBtn.className = 'btn btn-ghost btn-icon';
-          downBtn.textContent = '↓';
-          downBtn.title = '下へ移動';
-          downBtn.disabled = idx === accounts.length - 1;
-          downBtn.onclick = () => moveAccount(idx, 1);
-
-          const editBtn = document.createElement('button');
-          editBtn.type = 'button';
-          editBtn.className = 'btn btn-ghost btn-icon';
-          editBtn.textContent = '✎';
-          editBtn.title = '編集';
-          editBtn.onclick = () => openEditModal(idx);
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn btn-danger-ghost btn-icon';
-          delBtn.textContent = '🗑';
-          delBtn.title = '削除';
-          delBtn.onclick = () => removeAccount(idx);
-
-          actions.appendChild(upBtn);
-          actions.appendChild(downBtn);
-          actions.appendChild(editBtn);
-          actions.appendChild(delBtn);
-
-          item.appendChild(main);
-          item.appendChild(actions);
-          listEl.appendChild(item);
+        listEl.querySelectorAll('[data-del]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.del);
+            const acc = fullConfig.accounts[idx];
+            if (confirm(`@${acc.username} を削除しますか？`)) {
+              fullConfig.accounts.splice(idx, 1);
+              renderAccounts();
+            }
+          });
         });
       }
-
       updateDirtyState();
     }
 
-    async function loadFromGitHub() {
+    async function loadDigestFile(filename) {
+      const auth = getAuth();
+      if (!auth) return;
+      try {
+        const res = await githubRequest(`/repos/${auth.repo}/contents/${DATA_DIR}/${filename}?ref=${encodeURIComponent(auth.branch)}&_=${Date.now()}`);
+        currentDigest = JSON.parse(decodeBase64Utf8(res.content));
+        selectedIndices.clear();
+        updateSelectedCount();
+        renderDigestHeader();
+        renderDigestItems();
+      } catch {
+        currentDigest = null;
+        renderDigestItems();
+      }
+    }
+
+    async function loadAllFromGitHub() {
       const auth = getAuth();
       if (!auth) {
-        el('statusSub').textContent = '未接続（右上の設定から接続）';
         el('authModal').classList.add('open');
         return;
       }
-
-      el('statusSub').textContent = `${auth.repo} から読込中...`;
+      el('statusSub').textContent = `${auth.repo} と同期中...`;
       try {
-        const res = await githubRequest(
-          `/repos/${auth.repo}/contents/${CONFIG_PATH}?ref=${encodeURIComponent(auth.branch)}&_=${Date.now()}`
-        );
-        currentSha = res.sha;
-        const jsonText = decodeBase64Utf8(res.content);
-        fullConfig = JSON.parse(jsonText);
+        const cfgRes = await githubRequest(`/repos/${auth.repo}/contents/${CONFIG_PATH}?ref=${encodeURIComponent(auth.branch)}&_=${Date.now()}`);
+        currentConfigSha = cfgRes.sha;
+        fullConfig = JSON.parse(decodeBase64Utf8(cfgRes.content));
         if (!Array.isArray(fullConfig.accounts)) fullConfig.accounts = [];
         if (!fullConfig.fetch) fullConfig.fetch = {};
         if (!fullConfig.notification) fullConfig.notification = {};
         originalSnapshot = computeSnapshot(fullConfig);
-        el('statusSub').textContent = `接続中: ${auth.repo} (${auth.branch})`;
-        render();
+        renderAccounts();
+
+        // 履歴インデックスの読み込み（存在すれば）
+        try {
+          const idxRes = await githubRequest(`/repos/${auth.repo}/contents/${DATA_DIR}/history_index.json?ref=${encodeURIComponent(auth.branch)}&_=${Date.now()}`);
+          const history = JSON.parse(decodeBase64Utf8(idxRes.content));
+          const sel = el('dateSelect');
+          sel.innerHTML = '';
+          history.forEach((h, i) => {
+            const opt = document.createElement('option');
+            opt.value = h.file;
+            opt.textContent = `${h.date}（厳選${h.curated_count}件 / S:${h.s_count}）${i === 0 ? ' [最新]' : ''}`;
+            sel.appendChild(opt);
+          });
+          if (history.length > 0) {
+            await loadDigestFile(history[0].file);
+          } else {
+            await loadDigestFile('latest_digest.json');
+          }
+        } catch {
+          await loadDigestFile('latest_digest.json');
+        }
+
+        el('statusSub').textContent = `接続中: ${auth.repo}`;
       } catch (err) {
-        el('statusSub').textContent = `接続エラー: ${err.message}`;
+        el('statusSub').textContent = `エラー: ${err.message}`;
         showToast(err.message);
       }
     }
 
-    async function saveToGitHub() {
-      if (!fullConfig || isSaving) return;
-      if (!fullConfig.accounts || fullConfig.accounts.length === 0) {
-        showToast('監視対象アカウントを1件以上残してください');
+    // フィルタ変更イベント
+    ['filterRank', 'filterCategory', 'searchDigest'].forEach((id) => {
+      el(id).addEventListener('input', renderDigestItems);
+      el(id).addEventListener('change', renderDigestItems);
+    });
+    ['filterAccCat', 'searchAcc'].forEach((id) => {
+      el(id).addEventListener('input', renderAccounts);
+      el(id).addEventListener('change', renderAccounts);
+    });
+
+    el('dateSelect').addEventListener('change', (e) => loadDigestFile(e.target.value));
+
+    // 後続エージェント連携コピー
+    el('selectSRankBtn').addEventListener('click', () => {
+      if (!currentDigest || !currentDigest.items) return;
+      selectedIndices.clear();
+      currentDigest.items.forEach((it, idx) => {
+        if (it.importance === 'S') selectedIndices.add(idx);
+      });
+      updateSelectedCount();
+      renderDigestItems();
+      showToast(`Sランク ${selectedIndices.size} 件を選択しました`);
+    });
+
+    el('copyAgentPromptBtn').addEventListener('click', async () => {
+      if (!currentDigest || !currentDigest.items) return;
+      const targets = selectedIndices.size > 0
+        ? Array.from(selectedIndices).map((i) => currentDigest.items[i]).filter(Boolean)
+        : currentDigest.items.filter((i) => i.importance === 'S');
+      if (targets.length === 0) {
+        showToast('対象トピックを1件以上選択してください');
         return;
       }
+      const lines = [
+        `以下の X 重要トピック（${targets.length}件）について、一次情報の裏付け・背景・今後の示唆を深掘り調査してレポートにまとめてください。`,
+        '',
+      ];
+      targets.forEach((t, i) => {
+        lines.push(`## ${i + 1}. [${t.importance}|${t.category}] ${t.title}`);
+        lines.push(`- 投稿者: @${t.username} (${t.url})`);
+        lines.push(`- 要約: ${t.summary}`);
+        if (t.why_it_matters) lines.push(`- 注目理由: ${t.why_it_matters}`);
+        if (t.agent_prompt) lines.push(`- 分析指示: ${t.agent_prompt}`);
+        lines.push('');
+      });
+      await navigator.clipboard.writeText(lines.join('\n'));
+      showToast(`🤖 ${targets.length}件分のエージェント分析プロンプトをコピーしました！`);
+    });
 
+    el('copyJsonBtn').addEventListener('click', async () => {
+      if (!currentDigest) return;
+      const payload = selectedIndices.size > 0
+        ? Array.from(selectedIndices).map((i) => currentDigest.items[i]).filter(Boolean)
+        : currentDigest;
+      await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+      showToast('📦 構造化 JSON をクリップボードにコピーしました！');
+    });
+
+    // 個別追加＆一括追加
+    el('addForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!fullConfig) return;
+      const uname = parseXUsername(el('newUsername').value);
+      if (!uname) {
+        showToast('有効な X ユーザーID または URL を入力してください');
+        return;
+      }
+      if (fullConfig.accounts.some((a) => a.username.toLowerCase() === uname.toLowerCase())) {
+        showToast(`@${uname} は登録済みです`);
+        return;
+      }
+      fullConfig.accounts.push({
+        username: uname,
+        label: el('newLabel').value.trim() || uname,
+        category: el('newCategory').value,
+      });
+      el('newUsername').value = '';
+      el('newLabel').value = '';
+      renderAccounts();
+      showToast(`@${uname} を追加しました（下のボタンで保存してください）`);
+    });
+
+    el('toggleBulkBtn').addEventListener('click', () => {
+      const box = el('bulkBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+
+    el('runBulkAddBtn').addEventListener('click', () => {
+      if (!fullConfig) return;
+      const lines = el('bulkTextarea').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const defCat = el('bulkDefaultCat').value;
+      let added = 0;
+      let skipped = 0;
+      lines.forEach((line) => {
+        const parts = line.split(',').map((p) => p.trim());
+        const uname = parseXUsername(parts[0]);
+        if (!uname) { skipped++; return; }
+        if (fullConfig.accounts.some((a) => a.username.toLowerCase() === uname.toLowerCase())) {
+          skipped++;
+          return;
+        }
+        fullConfig.accounts.push({
+          username: uname,
+          label: parts[1] || uname,
+          category: parts[2] || defCat,
+        });
+        added++;
+      });
+      el('bulkTextarea').value = '';
+      renderAccounts();
+      showToast(`一括追加: ${added}件追加（重複・無効スキップ: ${skipped}件）`);
+    });
+
+    el('editForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = Number(el('editIndex').value);
+      const uname = parseXUsername(el('editUsername').value);
+      if (!uname) { showToast('無効なIDです'); return; }
+      fullConfig.accounts[idx] = {
+        username: uname,
+        label: el('editLabel').value.trim() || uname,
+        category: el('editCategory').value,
+      };
+      el('editModal').classList.remove('open');
+      renderAccounts();
+    });
+
+    el('cancelEditBtn').addEventListener('click', () => el('editModal').classList.remove('open'));
+
+    el('optReplies').addEventListener('change', (e) => { if (fullConfig) { fullConfig.fetch.include_replies = e.target.checked; updateDirtyState(); } });
+    el('optRetweets').addEventListener('change', (e) => { if (fullConfig) { fullConfig.fetch.include_retweets = e.target.checked; updateDirtyState(); } });
+    el('optDiscord').addEventListener('change', (e) => { if (fullConfig) { fullConfig.notification.discord_enabled = e.target.checked; updateDirtyState(); } });
+
+    el('saveBtn').addEventListener('click', async () => {
       const auth = getAuth();
-      if (!auth) {
-        el('authModal').classList.add('open');
-        return;
-      }
-
-      isSaving = true;
+      if (!auth || !fullConfig) return;
       el('saveBtn').disabled = true;
       el('saveBtn').textContent = '保存中...';
-
       try {
         const formatted = JSON.stringify(fullConfig, null, 2) + '\n';
         const res = await githubRequest(`/repos/${auth.repo}/contents/${CONFIG_PATH}`, {
@@ -1053,130 +1550,44 @@
           body: JSON.stringify({
             message: `chore: 管理画面から監視対象アカウントを更新 (${fullConfig.accounts.length}件)`,
             content: encodeBase64Utf8(formatted),
-            sha: currentSha,
+            sha: currentConfigSha,
             branch: auth.branch,
           }),
         });
-        currentSha = res.content.sha;
+        currentConfigSha = res.content.sha;
         originalSnapshot = computeSnapshot(fullConfig);
         updateDirtyState();
-        showToast('✅ GitHub に保存・反映しました！');
+        showToast('✅ GitHub に保存しました！');
       } catch (err) {
         showToast(`❌ 保存失敗: ${err.message}`);
       } finally {
-        isSaving = false;
         el('saveBtn').disabled = false;
         el('saveBtn').textContent = 'GitHub に保存して反映';
       }
-    }
-
-    function moveAccount(index, delta) {
-      const arr = fullConfig.accounts;
-      const target = index + delta;
-      if (target < 0 || target >= arr.length) return;
-      const tmp = arr[index];
-      arr[index] = arr[target];
-      arr[target] = tmp;
-      render();
-    }
-
-    function removeAccount(index) {
-      const target = fullConfig.accounts[index];
-      if (!target) return;
-      if (!confirm(`「${target.label || target.username} (@${target.username})」を削除しますか？\n（※ 削除後に画面下の「GitHub に保存して反映」を押すと確定します）`)) {
-        return;
-      }
-      fullConfig.accounts.splice(index, 1);
-      render();
-    }
-
-    function openEditModal(index) {
-      const acc = fullConfig.accounts[index];
-      if (!acc) return;
-      el('editIndex').value = String(index);
-      el('editUsername').value = `@${acc.username}`;
-      el('editLabel').value = acc.label || acc.username;
-      el('editModal').classList.add('open');
-    }
-
-    // イベント登録
-    el('addForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!fullConfig) {
-        showToast('先に「⚙️ 接続設定」を完了してください');
-        el('authModal').classList.add('open');
-        return;
-      }
-      const uname = parseXUsername(el('newUsername').value);
-      if (!uname) {
-        showToast('有効な X ユーザーID（半角英数字・_ 最大15文字）または URL を入力してください');
-        return;
-      }
-      const dup = fullConfig.accounts.some((a) => a.username.toLowerCase() === uname.toLowerCase());
-      if (dup) {
-        showToast(`@${uname} はすでに登録されています`);
-        return;
-      }
-      const label = el('newLabel').value.trim() || uname;
-      fullConfig.accounts.push({ username: uname, label });
-      el('newUsername').value = '';
-      el('newLabel').value = '';
-      render();
-      showToast(`@${uname} を追加しました（下のボタンで保存してください）`);
     });
 
-    el('editForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const idx = Number(el('editIndex').value);
-      const uname = parseXUsername(el('editUsername').value);
-      if (!uname) {
-        showToast('有効な X ユーザーID または URL を入力してください');
-        return;
+    el('discardBtn').addEventListener('click', () => loadAllFromGitHub());
+    el('reloadBtn').addEventListener('click', () => loadAllFromGitHub());
+
+    el('runNowBtn').addEventListener('click', async () => {
+      const auth = getAuth();
+      if (!auth) { el('authModal').classList.add('open'); return; }
+      const hours = el('dispatchHours').value;
+      el('runNowBtn').disabled = true;
+      el('runNowBtn').textContent = '起動中...';
+      try {
+        await githubRequest(`/repos/${auth.repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ref: auth.branch, inputs: { lookback_hours: String(hours) } }),
+        });
+        showToast('🚀 収集・要約を開始しました！約20〜30秒後に「↻」を押すと最新ダイジェストが反映されます');
+      } catch (err) {
+        showToast(`❌ 起動失敗: ${err.message}`);
+      } finally {
+        el('runNowBtn').disabled = false;
+        el('runNowBtn').textContent = '🚀 今すぐ収集・要約を実行';
       }
-      const dup = fullConfig.accounts.some((a, i) => i !== idx && a.username.toLowerCase() === uname.toLowerCase());
-      if (dup) {
-        showToast(`@${uname} はすでに別の行に登録されています`);
-        return;
-      }
-      const label = el('editLabel').value.trim() || uname;
-      fullConfig.accounts[idx] = { username: uname, label };
-      el('editModal').classList.remove('open');
-      render();
-    });
-
-    el('cancelEditBtn').addEventListener('click', () => el('editModal').classList.remove('open'));
-
-    el('optReplies').addEventListener('change', (e) => {
-      if (!fullConfig) return;
-      fullConfig.fetch.include_replies = e.target.checked;
-      updateDirtyState();
-    });
-
-    el('optRetweets').addEventListener('change', (e) => {
-      if (!fullConfig) return;
-      fullConfig.fetch.include_retweets = e.target.checked;
-      updateDirtyState();
-    });
-
-    el('optNotifyEmpty').addEventListener('change', (e) => {
-      if (!fullConfig) return;
-      fullConfig.notification.notify_when_empty = e.target.checked;
-      updateDirtyState();
-    });
-
-    el('saveBtn').addEventListener('click', saveToGitHub);
-
-    el('discardBtn').addEventListener('click', () => {
-      if (confirm('未保存の変更を破棄して GitHub 上の最新状態に戻しますか？')) {
-        loadFromGitHub();
-      }
-    });
-
-    el('reloadBtn').addEventListener('click', () => {
-      if (fullConfig && computeSnapshot(fullConfig) !== originalSnapshot) {
-        if (!confirm('未保存の変更があります。破棄して再読み込みしますか？')) return;
-      }
-      loadFromGitHub();
     });
 
     el('openAuthBtn').addEventListener('click', () => {
@@ -1188,23 +1599,11 @@
       }
       el('authModal').classList.add('open');
     });
-
     el('closeAuthBtn').addEventListener('click', () => el('authModal').classList.remove('open'));
-
     el('clearAuthBtn').addEventListener('click', () => {
-      if (confirm('ブラウザに保存されたトークン情報を消去しますか？')) {
-        localStorage.removeItem(STORAGE_KEY);
-        fullConfig = null;
-        originalSnapshot = '';
-        el('accountList').innerHTML = '<div class="empty-state">接続情報が消去されました。</div>';
-        el('accountCount').textContent = '0件';
-        el('statusSub').textContent = '未接続';
-        updateDirtyState();
-        el('authModal').classList.remove('open');
-        showToast('接続情報を消去しました');
-      }
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
     });
-
     el('authForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const repo = el('repoInput').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
@@ -1212,48 +1611,10 @@
       const token = el('tokenInput').value.trim();
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ repo, branch, token }));
       el('authModal').classList.remove('open');
-      await loadFromGitHub();
+      await loadAllFromGitHub();
     });
 
-    el('runNowBtn').addEventListener('click', async () => {
-      const auth = getAuth();
-      if (!auth) {
-        el('authModal').classList.add('open');
-        return;
-      }
-      if (fullConfig && computeSnapshot(fullConfig) !== originalSnapshot) {
-        if (!confirm('未保存の変更があります。先に保存せずに現在の GitHub 上の設定で実行しますか？')) return;
-      }
-      const hours = el('dispatchHours').value;
-      el('runNowBtn').disabled = true;
-      el('runNowBtn').textContent = '起動中...';
-      try {
-        await githubRequest(`/repos/${auth.repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ref: auth.branch,
-            inputs: { lookback_hours: String(hours) },
-          }),
-        });
-        showToast('🚀 実行を開始しました！2〜3分ほどで Discord に届きます');
-      } catch (err) {
-        showToast(`❌ 起動失敗: ${err.message}`);
-      } finally {
-        el('runNowBtn').disabled = false;
-        el('runNowBtn').textContent = '今すぐ実行';
-      }
-    });
-
-    window.addEventListener('beforeunload', (e) => {
-      if (fullConfig && computeSnapshot(fullConfig) !== originalSnapshot) {
-        e.preventDefault();
-        e.returnValue = '';
-      }
-    });
-
-    // 初回読み込み
-    loadFromGitHub();
+    loadAllFromGitHub();
   </script>
 </body>
 </html>
