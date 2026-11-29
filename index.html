@@ -2,51 +2,57 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>X インテリジェンス・リーダー＆管理</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>X ダイジェスト</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f2f4f8;
       --surface: #ffffff;
-      --surface-subtle: #eef2f8;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #1d9bf0;
-      --primary-hover: #1a8cd8;
-      --primary-soft: rgba(29, 155, 240, 0.12);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.12);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.12);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.14);
+      --surface-subtle: #f7f9fc;
+      --text: #111827;
+      --text-sub: #374151;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #0284c7;
+      --primary-soft: rgba(2, 132, 199, 0.1);
+      --success: #059669;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --warning: #d97706;
       --rank-s: #e11d48;
-      --rank-s-soft: rgba(225, 29, 72, 0.12);
+      --rank-s-bg: #ffe4e6;
       --rank-a: #d97706;
-      --rank-a-soft: rgba(217, 119, 6, 0.13);
-      --rank-b: #64748b;
-      --rank-b-soft: rgba(100, 116, 139, 0.14);
+      --rank-a-bg: #fef3c7;
+      --rank-b: #4b5563;
+      --rank-b-bg: #f3f4f6;
       --purple: #7c3aed;
-      --purple-soft: rgba(124, 58, 237, 0.12);
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-      --radius: 16px;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --radius: 14px;
       --radius-sm: 10px;
+      --nav-h: 62px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1120;
-        --surface: #151f32;
-        --surface-subtle: #1e293b;
-        --text: #f1f5f9;
-        --text-muted: #94a3b8;
-        --border: #283548;
-        --rank-s: #fb7185;
-        --rank-a: #fbbf24;
-        --rank-b: #94a3b8;
-        --purple: #a78bfa;
-        --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        --bg: #090d16;
+        --surface: #131b2e;
+        --surface-subtle: #1b253d;
+        --text: #f3f4f6;
+        --text-sub: #d1d5db;
+        --text-muted: #9ca3af;
+        --border: #26324d;
+        --primary: #38bdf8;
+        --primary-soft: rgba(56, 189, 248, 0.14);
+        --rank-s: #fda4af;
+        --rank-s-bg: rgba(225, 29, 72, 0.28);
+        --rank-a: #fcd34d;
+        --rank-a-bg: rgba(217, 119, 6, 0.26);
+        --rank-b: #9ca3af;
+        --rank-b-bg: rgba(156, 163, 175, 0.18);
+        --purple: #c4b5fd;
+        --purple-soft: rgba(139, 92, 246, 0.18);
       }
     }
 
@@ -55,400 +61,488 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      padding: 0;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
     }
 
-    .header {
+    body {
+      padding-bottom: calc(var(--nav-h) + 76px + env(safe-area-inset-bottom));
+    }
+
+    /* スリム上部バー（スマホで場所を取らない1行設計） */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .header-inner {
-      max-width: 1040px;
+    .topbar-inner {
+      max-width: 880px;
       margin: 0 auto;
-      padding: 12px 16px 0;
-    }
-
-    .header-top {
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
+      gap: 8px;
     }
 
-    .brand {
+    .topbar-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex: 1;
     }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+    .app-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       background: var(--text);
       color: var(--surface);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 6px;
-    }
-
-    .nav-tab {
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
       font-size: 15px;
-      font-weight: 700;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .stat-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .stat-val {
-      font-size: 20px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .exec-box {
-      background: var(--primary-soft);
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 14px;
-    }
-
-    .exec-box ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-    }
-
-    .exec-box li {
-      margin-bottom: 4px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .view-Modes {
-      display: inline-flex;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .view-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 7px 12px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .view-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex: 1;
-      justify-content: flex-end;
-    }
-
-    @media (max-width: 680px) {
-      .filter-group {
-        width: 100%;
-        justify-content: stretch;
-      }
-      .filter-group > * {
-        flex: 1 1 140px;
-      }
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="search"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 9px 12px;
-      font-size: 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      color: var(--text);
-      outline: none;
+    /* iOSの自動ズームを防ぐため入力・selectは16px固定 */
+    input, select, textarea {
+      font-size: 16px;
       font-family: inherit;
+      color: var(--text);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      outline: none;
+      max-width: 100%;
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
       background: var(--surface);
     }
 
-    .badge {
+    .date-pill {
+      padding: 5px 26px 5px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      min-width: 0;
+      max-width: 210px;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      display: inline-grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    /* 横スクロール可能なチップフィルタバー */
+    .chips-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    .search-collapse {
+      display: none;
+    }
+
+    .search-collapse.open {
+      display: block;
+    }
+
+    /* 3行要点ボックス（折りたたみ可能・コンパクト） */
+    .summary-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .summary-banner summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .summary-banner summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-stats-inline {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .summary-banner ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .summary-banner li {
+      margin-bottom: 5px;
+    }
+
+    /* バッジ共通 */
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .rank-S { background: var(--rank-s-bg); color: var(--rank-s); }
+    .rank-A { background: var(--rank-a-bg); color: var(--rank-a); }
+    .rank-B { background: var(--rank-b-bg); color: var(--rank-b); }
+
+    .cat-tag {
       display: inline-flex;
       align-items: center;
       padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--primary-soft);
-      color: var(--primary);
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
 
-    .rank-S {
-      background: var(--rank-s-soft);
-      color: var(--rank-s);
+    /* ========== モード1: スマホ最適カードリスト ========== */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .rank-A {
-      background: var(--rank-a-soft);
-      color: var(--rank-a);
-    }
-
-    .rank-B {
-      background: var(--rank-b-soft);
-      color: var(--rank-b);
-    }
-
-    .badge-cat {
-      background: var(--surface-subtle);
+    .feed-card {
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feed-card.is-s {
+      border-left: 4px solid var(--rank-s);
+    }
+
+    .feed-card.is-a {
+      border-left: 4px solid var(--rank-a);
+    }
+
+    .feed-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .feed-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .feed-author {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .feed-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.42;
       color: var(--text);
-      font-weight: 600;
     }
 
-    /* テーブル表示 */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
+    .feed-body {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--text-sub);
+    }
+
+    .feed-why {
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .feed-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+      margin-top: 2px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pick-btn {
       border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--surface-subtle);
+      color: var(--text-sub);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    table.digest-table {
+    .pick-btn.picked {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: var(--purple);
+    }
+
+    .ext-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 6px 8px;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* ========== モード2: 見出し一覧表（スマホ横スクロール不要アコーディオン / PCワイド表） ========== */
+    .compact-table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .compact-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compact-row:last-child {
+      border-bottom: none;
+    }
+
+    .compact-row-head {
+      padding: 11px 12px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .compact-row-head:active {
+      background: var(--surface-subtle);
+    }
+
+    .compact-title-wrap {
+      min-width: 0;
+    }
+
+    .compact-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .compact-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .compact-chevron {
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform 0.18s;
+      padding: 4px;
+    }
+
+    .compact-row.expanded .compact-chevron {
+      transform: rotate(180deg);
+    }
+
+    .compact-detail {
+      display: none;
+      padding: 0 14px 13px 14px;
+      font-size: 14px;
+      color: var(--text-sub);
+      background: var(--surface-subtle);
+      border-top: 1px dashed var(--border);
+    }
+
+    .compact-row.expanded .compact-detail {
+      display: block;
+      padding-top: 10px;
+    }
+
+    /* PC幅（768px以上）では一覧表をマルチカラム表として綺麗に表示 */
+    .pc-table {
+      display: none;
       width: 100%;
       border-collapse: collapse;
-      min-width: 720px;
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
-    .digest-table th,
-    .digest-table td {
-      padding: 12px 12px;
+    .pc-table th, .pc-table td {
+      padding: 11px 12px;
       text-align: left;
       vertical-align: top;
       border-bottom: 1px solid var(--border);
     }
 
-    .digest-table th {
+    .pc-table th {
       background: var(--surface-subtle);
       font-size: 12px;
-      font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
     }
 
-    .digest-table tr:last-child td {
-      border-bottom: none;
+    @media (min-width: 768px) {
+      .mobile-accordion-list {
+        display: none;
+      }
+      .pc-table {
+        display: table;
+      }
     }
 
-    .digest-table tr.selected-row {
-      background: var(--purple-soft);
-    }
-
-    .topic-title {
-      font-weight: 700;
-      font-size: 14px;
-      margin: 0 0 4px;
-    }
-
-    .topic-why {
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .topic-agent {
-      margin-top: 6px;
-      padding: 6px 9px;
-      border-radius: 8px;
-      background: var(--purple-soft);
-      color: var(--purple);
-      font-size: 12px;
-    }
-
-    /* カード表示 */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .topic-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+    /* ========== モード3: AI連携タブ ========== */
+    .card {
       background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
     }
 
-    .topic-card.rank-border-S {
-      border-left: 4px solid var(--rank-s);
-    }
-
-    .topic-card.rank-border-A {
-      border-left: 4px solid var(--rank-a);
-    }
-
-    .topic-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 800;
     }
 
     .btn {
@@ -456,147 +550,86 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      min-height: 42px;
       padding: 9px 14px;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      white-space: nowrap;
     }
 
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-ghost { background: var(--surface-subtle); color: var(--text); border-color: var(--border); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .btn-full {
+      width: 100%;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-purple {
-      background: var(--purple);
-      color: #fff;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-ghost {
-      background: var(--surface-subtle);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-danger-ghost {
-      background: transparent;
-      color: var(--danger);
-    }
-
-    .btn-icon {
-      padding: 7px 10px;
-      min-width: 34px;
-    }
-
-    /* エージェント連携バー */
-    .agent-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--purple-soft);
-      border: 1px solid color-mix(in srgb, var(--purple) 30%, transparent);
-    }
-
-    .agent-bar-title {
+    .agent-preview {
+      width: 100%;
+      min-height: 180px;
       font-size: 13px;
-      font-weight: 700;
-      color: var(--purple);
+      line-height: 1.55;
+      margin-top: 10px;
+      resize: vertical;
     }
 
-    /* アカウント管理 */
-    .form-grid-3 {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 0.9fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 680px) {
-      .form-grid-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .account-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 10px;
-    }
-
-    .account-item {
+    /* ========== モード4: アカウント管理 ========== */
+    .acc-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 11px 13px;
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--surface-subtle);
     }
 
-    .account-main {
+    .acc-info {
       min-width: 0;
       flex: 1;
     }
 
-    .account-label {
+    .acc-name {
       font-weight: 700;
-      font-size: 14px;
+      font-size: 15px;
       margin: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .account-sub {
+    .acc-meta {
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-top: 2px;
-      font-size: 12px;
+      margin-top: 3px;
+      flex-wrap: wrap;
     }
 
-    .account-handle {
-      color: var(--primary);
-      text-decoration: none;
+    .acc-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 28px 16px;
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--text-muted);
-      font-size: 14px;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
     }
 
     .toggle-row {
@@ -604,7 +637,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -612,42 +645,114 @@
       border-bottom: none;
     }
 
+    /* 未保存フローティングバー（ボトムナビのすぐ上に表示） */
     .save-bar {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(var(--nav-h) + 8px + env(safe-area-inset-bottom));
+      z-index: 42;
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--text);
+      color: var(--surface);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .save-bar.visible {
+      display: flex;
+    }
+
+    /* スマホ親指操作用の下部固定タブバー */
+    .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 40;
       background: color-mix(in srgb, var(--surface) 95%, transparent);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      transform: translateY(120%);
-      transition: transform 0.2s ease;
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
-    .save-bar.visible {
-      transform: translateY(0);
-    }
-
-    .save-bar-inner {
-      max-width: 1040px;
+    .bottom-nav-inner {
+      max-width: 680px;
       margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      height: var(--nav-h);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.55);
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      padding: 4px 2px;
+    }
+
+    .bnav-btn .bnav-icon {
+      font-size: 19px;
+      line-height: 1.1;
+    }
+
+    .bnav-btn.active {
+      color: var(--primary);
+    }
+
+    .bnav-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 22px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+    }
+
+    .bnav-badge.show {
+      display: inline-flex;
+    }
+
+    /* モーダル（スマホでは下から出るボトムシート風） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
     }
 
     .modal-backdrop.open {
@@ -656,177 +761,152 @@
 
     .modal {
       width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
+      max-width: 500px;
+      max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 640px) {
+      .modal {
+        border-radius: 16px;
+        padding: 20px;
+      }
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
     }
 
     .toast {
       position: fixed;
-      top: 70px;
+      top: 58px;
       left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      z-index: 60;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 80;
       background: var(--text);
       color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
-      max-width: calc(100vw - 32px);
+      max-width: calc(100vw - 24px);
       text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    .hint {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 6px 0 0;
-    }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-icon">𝕏</div>
-          <div>
-            <h1 class="brand-title">X インテリジェンス（Web完結版）</h1>
-            <p class="brand-sub" id="statusSub">未接続（右上の接続設定から開始）</p>
-          </div>
-        </div>
-        <div class="header-actions">
-          <button class="btn btn-ghost btn-icon" id="reloadBtn" title="最新データを再読み込み">↻</button>
-          <button class="btn btn-ghost" id="openAuthBtn">⚙️ 接続設定</button>
-        </div>
+  <!-- スリム1行ヘッダー -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="app-logo">𝕏</div>
+        <select id="dateSelect" class="date-pill" aria-label="日付選択">
+          <option value="latest_digest.json">最新ダイジェスト</option>
+        </select>
       </div>
-      <nav class="nav-tabs">
-        <button type="button" class="nav-tab active" data-tab="digestTab">📰 ダイジェスト閲覧（表・カード）</button>
-        <button type="button" class="nav-tab" data-tab="manageTab">
-          👤 監視アカウント管理
-          <span class="badge" id="accountCountBadge">0</span>
-        </button>
-      </nav>
+      <div class="topbar-right">
+        <button type="button" class="icon-btn" id="searchToggleBtn" title="検索" aria-label="検索">🔍</button>
+        <button type="button" class="icon-btn" id="openRunModalBtn" title="今すぐ収集実行" aria-label="収集実行">🚀</button>
+        <button type="button" class="icon-btn" id="reloadBtn" title="再読み込み" aria-label="再読み込み">↻</button>
+        <button type="button" class="icon-btn" id="openAuthBtn" title="接続設定" aria-label="接続設定">⚙️</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- ==================== タブ1: ダイジェスト閲覧 ==================== -->
-    <div id="digestTab" class="tab-panel active">
-      <section class="card">
-        <div class="card-header">
-          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <h2 class="card-title">📅 日次ダイジェスト</h2>
-            <select id="dateSelect" style="width: auto; min-width: 160px;">
-              <option value="latest_digest.json">最新ダイジェスト</option>
-            </select>
-          </div>
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-            <select id="dispatchHours" style="width: auto;">
-              <option value="24">直近24時間</option>
-              <option value="72">直近3日間</option>
-              <option value="168">直近7日間</option>
-            </select>
-            <button type="button" class="btn btn-primary" id="runNowBtn">🚀 今すぐ収集・要約を実行</button>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-label">監視アカウント数</div>
-            <div class="stat-val" id="statAccounts">-</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">厳選トピック / 取得数</div>
-            <div class="stat-val" id="statCurated">-</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">重要度内訳 (S / A / B)</div>
-            <div class="stat-val" id="statRanks">-</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">AIノイズ自動除外</div>
-            <div class="stat-val" id="statNoise">-</div>
-          </div>
-        </div>
-
-        <div class="exec-box" id="execSummaryBox">
-          <strong>🔥 今日のエグゼクティブ・サマリー</strong>
-          <ul id="execList">
-            <li>データを読み込んでいます...</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 後続AIエージェント連携バー -->
-      <div class="agent-bar">
-        <div>
-          <div class="agent-bar-title">🤖 後続エージェント深掘り連携（選択中: <span id="selectedCount">0</span>件）</div>
-          <div style="font-size: 12px; color: var(--text-muted);">重要トピックを選択して、Antigravity・Claude・ChatGPT 用の調査指示プロンプトや構造化JSONを1タップ出力できます。</div>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-ghost" id="selectSRankBtn">★ Sランクを一括選択</button>
-          <button type="button" class="btn btn-purple" id="copyAgentPromptBtn">🤖 分析依頼プロンプトをコピー</button>
-          <button type="button" class="btn btn-ghost" id="copyJsonBtn">📦 JSONコピー</button>
-        </div>
+    <!-- 共通フィルタバー（要約カード・見出し表で表示） -->
+    <div id="digestFilterArea">
+      <div class="chips-scroll" id="chipsBar">
+        <button type="button" class="chip active" data-rank="ALL" data-cat="ALL">すべて</button>
+        <button type="button" class="chip" data-rank="S" data-cat="ALL">🔥 S:必読</button>
+        <button type="button" class="chip" data-rank="SA" data-cat="ALL">⭐ S+A</button>
       </div>
-
-      <!-- 表示切替＆フィルタ＆本体 -->
-      <section class="card">
-        <div class="toolbar" style="margin-bottom: 14px;">
-          <div class="view-Modes">
-            <button type="button" class="view-btn active" data-view="table">📋 表ビュー</button>
-            <button type="button" class="view-btn" data-view="cards">🔥 カード</button>
-            <button type="button" class="view-btn" data-view="category">🏷 カテゴリ別</button>
-          </div>
-          <div class="filter-group">
-            <select id="filterRank" style="width: auto;">
-              <option value="ALL">重要度: すべて</option>
-              <option value="S">S（必読）のみ</option>
-              <option value="SA">S + A（注目以上）</option>
-            </select>
-            <select id="filterCategory" style="width: auto;">
-              <option value="ALL">カテゴリ: すべて</option>
-            </select>
-            <input type="search" id="searchDigest" placeholder="🔍 キーワード・@IDで検索" style="max-width: 220px;" />
-          </div>
-        </div>
-
-        <div id="digestContent">
-          <div class="empty-state">右上の「⚙️ 接続設定」から GitHub トークンを設定するとダイジェストが表示されます。</div>
-        </div>
-      </section>
+      <div class="search-collapse" id="searchBox" style="margin-top: 8px;">
+        <input type="search" id="searchDigest" placeholder="キーワードや @ID で絞り込み..." style="width: 100%;" />
+      </div>
     </div>
 
-    <!-- ==================== タブ2: アカウント管理（50〜100人対応） ==================== -->
-    <div id="manageTab" class="tab-panel">
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">＋ アカウントを追加</h2>
-          <button type="button" class="btn btn-ghost" id="toggleBulkBtn">📥 複数アカウントを一括貼り付け追加</button>
-        </div>
+    <!-- ==================== 画面1: 要約カード（スマホ標準） ==================== -->
+    <section id="cardsSection" class="view-section active">
+      <details class="summary-banner" id="execDetails" open>
+        <summary>
+          <span>📌 今日の3行まとめ</span>
+          <span class="summary-stats-inline" id="inlineStats">読込中...</span>
+        </summary>
+        <ul id="execList">
+          <li>右上の「⚙️」から初回接続すると表示されます。</li>
+        </ul>
+      </details>
 
-        <form id="addForm">
-          <div class="form-grid-3">
+      <div id="cardsList" class="feed-list">
+        <div class="empty-state">右上の「⚙️」ボタンから GitHub トークンを設定してください。</div>
+      </div>
+    </section>
+
+    <!-- ==================== 画面2: 見出し表（横スクロール不要のスマホ表） ==================== -->
+    <section id="tableSection" class="view-section">
+      <div style="font-size: 12px; color: var(--text-muted); padding: 0 2px;">
+        💡 見出しをタップするとその場で要約が開きます（50〜100人規模の一覧チェック用）
+      </div>
+      <div id="tableContainer">
+        <div class="empty-state">データがありません。</div>
+      </div>
+    </section>
+
+    <!-- ==================== 画面3: 後続AIエージェント連携 ==================== -->
+    <section id="agentSection" class="view-section">
+      <div class="card">
+        <h2 class="card-title">🤖 他エージェントへ深掘り依頼</h2>
+        <p style="margin: 0 0 12px; font-size: 13.5px; color: var(--text-muted);">
+          カードや表で「＋深掘り」を押したトピック（未選択時は Sランク全件）を、Antigravity・Claude・ChatGPT 用の調査プロンプトや JSON としてワンタップでコピーできます。
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button type="button" class="btn btn-ghost" id="selectSRankBtn">🔥 Sランクを選択</button>
+          <button type="button" class="btn btn-ghost" id="clearPickBtn">選択クリア</button>
+        </div>
+        <button type="button" class="btn btn-purple btn-full" id="copyAgentPromptBtn" style="margin-top: 8px;">
+          📋 分析依頼プロンプトをコピー
+        </button>
+        <button type="button" class="btn btn-ghost btn-full" id="copyJsonBtn" style="margin-top: 8px;">
+          📦 構造化 JSON をコピー
+        </button>
+        <textarea id="agentPreview" class="agent-preview" readonly placeholder="ここに生成されたプロンプトのプレビューが表示されます"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== 画面4: アカウント管理（50〜100人対応） ==================== -->
+    <section id="accountsSection" class="view-section">
+      <div class="card">
+        <details id="addAccDetails">
+          <summary style="cursor: pointer; font-weight: 800; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+            <span>＋ アカウントを追加・一括登録</span>
+            <span style="font-size: 12px; color: var(--primary);">タップで開閉 ▾</span>
+          </summary>
+          <form id="addForm" style="margin-top: 12px;">
             <div class="field">
-              <label for="newUsername">X ユーザーID または プロフィールURL</label>
-              <input id="newUsername" type="text" placeholder="例: @OpenAI または https://x.com/OpenAI" autocapitalize="none" autocorrect="off" required />
+              <label for="newUsername">X ユーザーID または URL</label>
+              <input id="newUsername" type="text" placeholder="@OpenAI または https://x.com/..." autocapitalize="none" autocorrect="off" required />
             </div>
             <div class="field">
-              <label for="newLabel">表示名（省略時はIDと同じ）</label>
+              <label for="newLabel">表示名（省略可）</label>
               <input id="newLabel" type="text" placeholder="例: OpenAI公式" />
             </div>
             <div class="field">
@@ -839,84 +919,110 @@
                 <option value="その他">その他</option>
               </select>
             </div>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px;">＋ リストに追加する</button>
-        </form>
+            <button type="submit" class="btn btn-primary btn-full">＋ 1件追加する</button>
+          </form>
 
-        <!-- 50〜100人向け一括追加ボックス -->
-        <div id="bulkBox" style="display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
-          <div class="field">
-            <label for="bulkTextarea">1行に1件ずつ入力（`@ID` または `https://x.com/ID`、カンマ区切りで `@ID, 表示名, カテゴリ` も可）</label>
-            <textarea id="bulkTextarea" rows="6" placeholder="@sama, Sam Altman, AI・技術&#10;https://x.com/karpathy&#10;@elonmusk"></textarea>
+          <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+            <div class="field">
+              <label for="bulkTextarea">📥 複数アカウント一括追加（1行1件：`@ID` や URL）</label>
+              <textarea id="bulkTextarea" rows="4" placeholder="@sama&#10;https://x.com/karpathy&#10;@elonmusk, イーロン, AI・技術"></textarea>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <select id="bulkDefaultCat" style="flex: 1;">
+                <option value="AI・技術">既定: AI・技術</option>
+                <option value="投資・市場">既定: 投資・市場</option>
+                <option value="Web3・暗号資産">既定: Web3・暗号資産</option>
+                <option value="ビジネス・教養">既定: ビジネス・教養</option>
+                <option value="その他">既定: その他</option>
+              </select>
+              <button type="button" class="btn btn-ghost" id="runBulkAddBtn">一括追加</button>
+            </div>
           </div>
-          <div style="display: flex; gap: 8px; align-items: center; margin-top: 10px;">
-            <select id="bulkDefaultCat" style="max-width: 200px;">
-              <option value="AI・技術">既定カテゴリ: AI・技術</option>
-              <option value="投資・市場">既定カテゴリ: 投資・市場</option>
-              <option value="Web3・暗号資産">既定カテゴリ: Web3・暗号資産</option>
-              <option value="ビジネス・教養">既定カテゴリ: ビジネス・教養</option>
-              <option value="その他">既定カテゴリ: その他</option>
-            </select>
-            <button type="button" class="btn btn-primary" id="runBulkAddBtn">まとめて追加する</button>
-          </div>
-        </div>
-      </section>
+        </details>
+      </div>
 
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">
-            監視中のアカウント一覧
-            <span class="badge" id="accountCount">0件</span>
-          </h2>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <select id="filterAccCat" style="width: auto;">
-              <option value="ALL">全カテゴリ</option>
-              <option value="AI・技術">AI・技術</option>
-              <option value="投資・市場">投資・市場</option>
-              <option value="Web3・暗号資産">Web3・暗号資産</option>
-              <option value="ビジネス・教養">ビジネス・教養</option>
-              <option value="その他">その他</option>
-            </select>
-            <input type="search" id="searchAcc" placeholder="🔍 アカウント検索" style="width: 180px;" />
-          </div>
-        </div>
-        <div id="accountList" class="account-list"></div>
-      </section>
+      <div style="display: flex; gap: 8px;">
+        <select id="filterAccCat" style="width: 140px; flex-shrink: 0;">
+          <option value="ALL">全カテゴリ</option>
+          <option value="AI・技術">AI・技術</option>
+          <option value="投資・市場">投資・市場</option>
+          <option value="Web3・暗号資産">Web3・暗号資産</option>
+          <option value="ビジネス・教養">ビジネス・教養</option>
+          <option value="その他">その他</option>
+        </select>
+        <input type="search" id="searchAcc" placeholder="登録アカウントを検索..." style="flex: 1;" />
+      </div>
 
-      <section class="card">
-        <h2 class="card-title" style="margin-bottom: 10px;">🔧 収集・通知オプション</h2>
+      <div id="accountList" class="feed-list"></div>
+
+      <div class="card">
+        <h3 class="card-title" style="font-size: 14.5px;">🔧 収集・通知オプション</h3>
         <div class="toggle-row">
-          <div>
-            <div style="font-weight: 700; font-size: 14px;">リプライ（返信）を含める</div>
-            <div class="hint" style="margin: 0;">他ユーザーへの返信ポストも収集対象に含めます</div>
-          </div>
-          <input type="checkbox" id="optReplies" style="width: 20px; height: 20px;" />
+          <span style="font-size: 14px; font-weight: 600;">リプライ（返信）を含める</span>
+          <input type="checkbox" id="optReplies" style="width: 22px; height: 22px;" />
         </div>
         <div class="toggle-row">
-          <div>
-            <div style="font-weight: 700; font-size: 14px;">リポスト（RT）を含める</div>
-            <div class="hint" style="margin: 0;">通常のリポストも収集対象に含めます</div>
-          </div>
-          <input type="checkbox" id="optRetweets" style="width: 20px; height: 20px;" />
+          <span style="font-size: 14px; font-weight: 600;">リポスト（RT）を含める</span>
+          <input type="checkbox" id="optRetweets" style="width: 22px; height: 22px;" />
         </div>
         <div class="toggle-row">
-          <div>
-            <div style="font-weight: 700; font-size: 14px;">Discord にも見出し通知を送る（任意）</div>
-            <div class="hint" style="margin: 0;">オフなら Discord を一切使わず Web / Notion だけで完結します</div>
-          </div>
-          <input type="checkbox" id="optDiscord" style="width: 20px; height: 20px;" />
+          <span style="font-size: 14px; font-weight: 600;">Discord にも見出し通知を送る</span>
+          <input type="checkbox" id="optDiscord" style="width: 22px; height: 22px;" />
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 未保存バー -->
+  <!-- 未保存変更フローティングバー -->
   <div class="save-bar" id="saveBar">
-    <div class="save-bar-inner">
-      <span style="font-size: 13px; font-weight: 700; color: var(--warning);">● アカウント設定に未保存の変更があります</span>
-      <div style="display: flex; gap: 8px;">
-        <button type="button" class="btn btn-ghost" id="discardBtn">戻す</button>
-        <button type="button" class="btn btn-success" id="saveBtn">GitHub に保存して反映</button>
+    <span style="font-size: 13px; font-weight: 700;">未保存の変更あり</span>
+    <div style="display: flex; gap: 6px;">
+      <button type="button" class="btn btn-ghost" id="discardBtn" style="min-height: 36px; padding: 6px 10px;">戻す</button>
+      <button type="button" class="btn btn-success" id="saveBtn" style="min-height: 36px; padding: 6px 12px;">保存して反映</button>
+    </div>
+  </div>
+
+  <!-- 下部固定タブナビゲーション（スマホ片手操作対応） -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bnav-btn active" data-sec="cardsSection">
+        <span class="bnav-icon">📰</span>
+        <span>要約カード</span>
+      </button>
+      <button type="button" class="bnav-btn" data-sec="tableSection">
+        <span class="bnav-icon">📋</span>
+        <span>見出し表</span>
+      </button>
+      <button type="button" class="bnav-btn" data-sec="agentSection">
+        <span class="bnav-icon">🤖</span>
+        <span>AI連携</span>
+        <span class="bnav-badge" id="pickBadge">0</span>
+      </button>
+      <button type="button" class="bnav-btn" data-sec="accountsSection">
+        <span class="bnav-icon">👤</span>
+        <span id="accNavLabel">アカウント</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 今すぐ収集実行モーダル -->
+  <div class="modal-backdrop" id="runModal">
+    <div class="modal">
+      <h3 style="margin: 0 0 8px; font-size: 17px;">🚀 今すぐ収集・要約を更新</h3>
+      <p style="margin: 0 0 14px; font-size: 13.5px; color: var(--text-muted);">
+        GitHub Actions を起動して最新の X 投稿を収集・要約します（完了まで約20〜30秒）。
+      </p>
+      <div class="field">
+        <label for="dispatchHours">対象期間</label>
+        <select id="dispatchHours">
+          <option value="24">直近 24 時間の投稿</option>
+          <option value="72">直近 3 日間（72時間）の投稿</option>
+          <option value="168">直近 7 日間（168時間）の投稿</option>
+        </select>
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: 14px;">
+        <button type="button" class="btn btn-ghost" id="closeRunModalBtn" style="flex: 1;">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="runNowBtn" style="flex: 1;">実行する</button>
       </div>
     </div>
   </div>
@@ -924,14 +1030,14 @@
   <!-- アカウント編集モーダル -->
   <div class="modal-backdrop" id="editModal">
     <div class="modal">
-      <h3 style="margin: 0 0 14px;">アカウントを編集</h3>
+      <h3 style="margin: 0 0 12px; font-size: 17px;">アカウントを編集</h3>
       <form id="editForm">
         <input type="hidden" id="editIndex" />
-        <div class="field" style="margin-bottom: 10px;">
+        <div class="field">
           <label for="editUsername">X ユーザーID</label>
-          <input id="editUsername" type="text" required />
+          <input id="editUsername" type="text" autocapitalize="none" autocorrect="off" required />
         </div>
-        <div class="field" style="margin-bottom: 10px;">
+        <div class="field">
           <label for="editLabel">表示名</label>
           <input id="editLabel" type="text" required />
         </div>
@@ -945,38 +1051,38 @@
             <option value="その他">その他</option>
           </select>
         </div>
-        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
-          <button type="button" class="btn btn-ghost" id="cancelEditBtn">キャンセル</button>
-          <button type="submit" class="btn btn-primary">更新する</button>
+        <div style="display: flex; gap: 8px; margin-top: 14px;">
+          <button type="button" class="btn btn-ghost" id="cancelEditBtn" style="flex: 1;">キャンセル</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1;">更新</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 接続設定モーダル -->
+  <!-- GitHub接続設定モーダル -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
-      <h3 style="margin: 0 0 12px;">GitHub 接続設定</h3>
+      <h3 style="margin: 0 0 8px; font-size: 17px;">⚙️ GitHub 接続設定（初回のみ）</h3>
+      <p style="margin: 0 0 12px; font-size: 13px; color: var(--text-muted);">
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 700;">トークン発行ページ ↗</a> で <code>followXSummary</code> の Contents / Actions (Read &amp; write) を許可したトークンを貼り付けてください。
+      </p>
       <form id="authForm">
-        <div class="field" style="margin-bottom: 10px;">
-          <label for="repoInput">非公開データリポジトリ</label>
-          <input id="repoInput" type="text" value="pancake-libs/followXSummary" required />
-        </div>
-        <div class="field" style="margin-bottom: 10px;">
-          <label for="branchInput">ブランチ</label>
-          <input id="branchInput" type="text" value="main" required />
+        <div class="field">
+          <label for="repoInput">リポジトリ</label>
+          <input id="repoInput" type="text" value="pancake-libs/followXSummary" autocapitalize="none" autocorrect="off" required />
         </div>
         <div class="field">
-          <label for="tokenInput">GitHub Personal Access Token (Contents & Actions: Read/Write)</label>
+          <label for="branchInput">ブランチ</label>
+          <input id="branchInput" type="text" value="main" autocapitalize="none" autocorrect="off" required />
+        </div>
+        <div class="field">
+          <label for="tokenInput">Personal Access Token</label>
           <input id="tokenInput" type="password" placeholder="github_pat_..." required />
         </div>
-        <p class="hint">※ トークンはこのブラウザ内の localStorage にのみ保存されます。</p>
-        <div style="display: flex; justify-content: space-between; margin-top: 16px; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-danger-ghost" id="clearAuthBtn">保存情報を消去</button>
-          <div style="display: flex; gap: 8px;">
-            <button type="button" class="btn btn-ghost" id="closeAuthBtn">閉じる</button>
-            <button type="submit" class="btn btn-primary">接続して読み込む</button>
-          </div>
+        <div style="display: flex; gap: 8px; margin-top: 14px;">
+          <button type="button" class="btn btn-danger" id="clearAuthBtn">消去</button>
+          <button type="button" class="btn btn-ghost" id="closeAuthBtn" style="flex: 1;">閉じる</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1.4;">接続する</button>
         </div>
       </form>
     </div>
@@ -994,7 +1100,8 @@
     let originalSnapshot = '';
     let currentConfigSha = '';
     let currentDigest = null;
-    let currentView = 'table';
+    let activeRankFilter = 'ALL';
+    let activeCatFilter = 'ALL';
     let selectedIndices = new Set();
 
     const el = (id) => document.getElementById(id);
@@ -1004,7 +1111,7 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => t.classList.remove('show'), 3200);
+      showToast._t = setTimeout(() => t.classList.remove('show'), 2800);
     }
 
     function getAuth() {
@@ -1030,6 +1137,14 @@
       let bin = '';
       for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
       return btoa(bin);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function parseXUsername(input) {
@@ -1065,52 +1180,100 @@
       const text = await res.text();
       let data = null;
       try { data = text ? JSON.parse(text) : null; } catch { data = { message: text }; }
-      if (!res.ok) {
-        throw new Error((data && data.message) || `GitHub API エラー (${res.status})`);
-      }
+      if (!res.ok) throw new Error((data && data.message) || `APIエラー (${res.status})`);
       return data;
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    // ボトムナビ切替
+    function switchSection(secId) {
+      document.querySelectorAll('.bnav-btn').forEach((b) => b.classList.toggle('active', b.dataset.sec === secId));
+      document.querySelectorAll('.view-section').forEach((s) => s.classList.toggle('active', s.id === secId));
+      el('digestFilterArea').style.display = (secId === 'cardsSection' || secId === 'tableSection') ? 'block' : 'none';
+      if (secId === 'agentSection') refreshAgentPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // タブ切替
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        el(btn.dataset.tab).classList.add('active');
-      });
+    document.querySelectorAll('.bnav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchSection(btn.dataset.sec));
     });
 
-    // ビュー切替
-    document.querySelectorAll('.view-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.view-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentView = btn.dataset.view;
-        renderDigestItems();
-      });
+    el('searchToggleBtn').addEventListener('click', () => {
+      const box = el('searchBox');
+      box.classList.toggle('open');
+      if (box.classList.contains('open')) el('searchDigest').focus();
     });
 
-    function getFilteredItems() {
+    function buildPromptText() {
+      if (!currentDigest || !Array.isArray(currentDigest.items)) return '';
+      const targets = selectedIndices.size > 0
+        ? Array.from(selectedIndices).map((i) => currentDigest.items[i]).filter(Boolean)
+        : currentDigest.items.filter((i) => i.importance === 'S');
+      if (targets.length === 0) return '（カードや表で「＋深掘り」を押してトピックを選択してください）';
+
+      const lines = [
+        `以下の X 重要トピック（${targets.length}件）について、一次情報の裏付け・背景・今後の示唆を深掘り調査してレポートにまとめてください。`,
+        '',
+      ];
+      targets.forEach((t, i) => {
+        lines.push(`## ${i + 1}. [${t.importance}|${t.category}] ${t.title}`);
+        lines.push(`- 投稿者: @${t.username} (${t.url})`);
+        lines.push(`- 要約: ${t.summary}`);
+        if (t.why_it_matters) lines.push(`- 注目理由: ${t.why_it_matters}`);
+        if (t.agent_prompt) lines.push(`- 分析指示: ${t.agent_prompt}`);
+        lines.push('');
+      });
+      return lines.join('\n');
+    }
+
+    function refreshAgentPreview() {
+      el('agentPreview').value = buildPromptText();
+    }
+
+    function updatePickBadge() {
+      const b = el('pickBadge');
+      b.textContent = String(selectedIndices.size);
+      b.classList.toggle('show', selectedIndices.size > 0);
+      refreshAgentPreview();
+    }
+
+    function rebuildChips() {
+      const bar = el('chipsBar');
+      const cats = currentDigest && Array.isArray(currentDigest.items)
+        ? Array.from(new Set(currentDigest.items.map((i) => i.category).filter(Boolean)))
+        : [];
+
+      const defs = [
+        { label: 'すべて', rank: 'ALL', cat: 'ALL' },
+        { label: '🔥 S:必読', rank: 'S', cat: 'ALL' },
+        { label: '⭐ S+A', rank: 'SA', cat: 'ALL' },
+        ...cats.map((c) => ({ label: c, rank: 'ALL', cat: c })),
+      ];
+
+      bar.innerHTML = '';
+      defs.forEach((d) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (activeRankFilter === d.rank && activeCatFilter === d.cat ? ' active' : '');
+        btn.textContent = d.label;
+        btn.addEventListener('click', () => {
+          activeRankFilter = d.rank;
+          activeCatFilter = d.cat;
+          rebuildChips();
+          renderDigestViews();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function getFilteredEntries() {
       if (!currentDigest || !Array.isArray(currentDigest.items)) return [];
-      const rankF = el('filterRank').value;
-      const catF = el('filterCategory').value;
       const q = el('searchDigest').value.trim().toLowerCase();
-
       return currentDigest.items
         .map((item, idx) => ({ item, idx }))
         .filter(({ item }) => {
-          if (rankF === 'S' && item.importance !== 'S') return false;
-          if (rankF === 'SA' && item.importance !== 'S' && item.importance !== 'A') return false;
-          if (catF !== 'ALL' && item.category !== catF) return false;
+          if (activeRankFilter === 'S' && item.importance !== 'S') return false;
+          if (activeRankFilter === 'SA' && item.importance !== 'S' && item.importance !== 'A') return false;
+          if (activeCatFilter !== 'ALL' && item.category !== activeCatFilter) return false;
           if (q) {
             const hay = `${item.title} ${item.summary} ${item.why_it_matters || ''} ${item.username} ${item.label || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
@@ -1119,137 +1282,141 @@
         });
     }
 
-    function updateSelectedCount() {
-      el('selectedCount').textContent = String(selectedIndices.size);
-    }
+    function renderDigestViews() {
+      const cardsBox = el('cardsList');
+      const tableBox = el('tableContainer');
 
-    function renderDigestHeader() {
-      if (!currentDigest) return;
+      if (!currentDigest) {
+        el('inlineStats').textContent = '未読込';
+        const msg = '<div class="empty-state">ダイジェストがありません。右上の「🚀」から収集を実行できます。</div>';
+        cardsBox.innerHTML = msg;
+        tableBox.innerHTML = msg;
+        return;
+      }
+
       const st = currentDigest.stats || {};
-      el('statAccounts').textContent = `${st.monitored_accounts ?? '-'}人`;
-      el('statCurated').textContent = `${st.curated_count ?? 0}件 / ${st.total_fetched ?? 0}件`;
-      el('statRanks').textContent = `${st.s_count ?? 0} / ${st.a_count ?? 0} / ${st.b_count ?? 0}`;
-      el('statNoise').textContent = `${st.noise_filtered ?? 0}件カット`;
+      el('inlineStats').textContent = `厳選${st.curated_count ?? 0}件 (S:${st.s_count ?? 0}) / 除外${st.noise_filtered ?? 0}`;
 
       const execUl = el('execList');
       execUl.innerHTML = '';
-      const pts = currentDigest.executive_summary || [];
-      if (pts.length === 0) {
-        execUl.innerHTML = '<li>要点データなし</li>';
-      } else {
-        pts.forEach((p) => {
-          const li = document.createElement('li');
-          li.textContent = p;
-          execUl.appendChild(li);
-        });
-      }
-
-      // カテゴリ選択肢更新
-      const cats = Array.from(new Set((currentDigest.items || []).map((i) => i.category).filter(Boolean)));
-      const catSel = el('filterCategory');
-      const prev = catSel.value;
-      catSel.innerHTML = '<option value="ALL">カテゴリ: すべて</option>';
-      cats.forEach((c) => {
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = c;
-        catSel.appendChild(opt);
+      (currentDigest.executive_summary || []).forEach((pt) => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        execUl.appendChild(li);
       });
-      if (cats.includes(prev)) catSel.value = prev;
-    }
 
-    function renderDigestItems() {
-      const box = el('digestContent');
-      if (!currentDigest) {
-        box.innerHTML = '<div class="empty-state">ダイジェストデータがまだありません。「🚀 今すぐ収集・要約を実行」を押すと生成されます。</div>';
-        return;
-      }
-
-      const entries = getFilteredItems();
+      const entries = getFilteredEntries();
       if (entries.length === 0) {
-        box.innerHTML = '<div class="empty-state">条件に一致するトピックがありません。</div>';
+        const empty = '<div class="empty-state">条件に一致するトピックがありません。</div>';
+        cardsBox.innerHTML = empty;
+        tableBox.innerHTML = empty;
         return;
       }
 
-      if (currentView === 'table') {
-        let html = '<div class="table-wrap"><table class="digest-table"><thead><tr>' +
-          '<th style="width:36px;">選択</th><th>重要度</th><th>カテゴリ</th><th>見出し・要約・注目理由</th><th>投稿者</th><th>リンク</th>' +
-          '</tr></thead><tbody>';
+      // 1) スマホ最適カード描画
+      cardsBox.innerHTML = entries.map(({ item, idx }) => {
+        const picked = selectedIndices.has(idx);
+        const borderCls = item.importance === 'S' ? 'is-s' : (item.importance === 'A' ? 'is-a' : '');
+        const rankLabel = item.importance === 'S' ? 'S 必読' : (item.importance === 'A' ? 'A 注目' : 'B 参考');
+        const whyHtml = item.why_it_matters ? `<p class="feed-why">💡 ${escapeHtml(item.why_it_matters)}</p>` : '';
+        return `
+          <article class="feed-card ${borderCls}">
+            <div class="feed-meta">
+              <div class="feed-meta-left">
+                <span class="rank-badge rank-${escapeHtml(item.importance)}">${rankLabel}</span>
+                <span class="cat-tag">${escapeHtml(item.category)}</span>
+              </div>
+              <a class="feed-author" href="https://x.com/${encodeURIComponent(item.username)}" target="_blank" rel="noopener">@${escapeHtml(item.username)}</a>
+            </div>
+            <h3 class="feed-title">${escapeHtml(item.title)}</h3>
+            <p class="feed-body">${escapeHtml(item.summary)}</p>
+            ${whyHtml}
+            <div class="feed-footer">
+              <button type="button" class="pick-btn ${picked ? 'picked' : ''}" data-pick="${idx}">
+                ${picked ? '✓ 深掘り選択中' : '＋ 深掘りに追加'}
+              </button>
+              ${item.url ? `<a class="ext-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">元ポスト ↗</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
 
-        entries.forEach(({ item, idx }) => {
-          const checked = selectedIndices.has(idx) ? 'checked' : '';
-          const rowCls = selectedIndices.has(idx) ? 'selected-row' : '';
-          const whyHtml = item.why_it_matters ? `<div class="topic-why">💡 ${escapeHtml(item.why_it_matters)}</div>` : '';
-          const agentHtml = item.agent_prompt ? `<div class="topic-agent">🤖 深掘り案: ${escapeHtml(item.agent_prompt)}</div>` : '';
-          const linkHtml = item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-icon">↗</a>` : '-';
-          html += `<tr class="${rowCls}">` +
-            `<td><input type="checkbox" data-idx="${idx}" class="row-check" ${checked} style="width:18px;height:18px;" /></td>` +
-            `<td><span class="badge rank-${escapeHtml(item.importance)}">${escapeHtml(item.importance)}</span></td>` +
-            `<td><span class="badge badge-cat">${escapeHtml(item.category)}</span></td>` +
-            `<td><p class="topic-title">${escapeHtml(item.title)}</p><div>${escapeHtml(item.summary)}</div>${whyHtml}${agentHtml}</td>` +
-            `<td style="white-space:nowrap;"><a href="https://x.com/${encodeURIComponent(item.username)}" target="_blank" rel="noopener" class="account-handle">@${escapeHtml(item.username)}</a><div class="hint">${escapeHtml(item.posted_at_jst || '')}</div></td>` +
-            `<td>${linkHtml}</td>` +
-            `</tr>`;
-        });
-        html += '</tbody></table></div>';
-        box.innerHTML = html;
-      } else if (currentView === 'cards') {
-        let html = '<div class="cards-grid">';
-        entries.forEach(({ item, idx }) => {
-          const checked = selectedIndices.has(idx) ? 'checked' : '';
-          const whyHtml = item.why_it_matters ? `<div class="topic-why">💡 ${escapeHtml(item.why_it_matters)}</div>` : '';
-          const agentHtml = item.agent_prompt ? `<div class="topic-agent">🤖 エージェント指示案: ${escapeHtml(item.agent_prompt)}</div>` : '';
-          html += `<div class="topic-card rank-border-${escapeHtml(item.importance)}">` +
-            `<div class="topic-card-top">` +
-              `<div style="display:flex;align-items:center;gap:8px;">` +
-                `<input type="checkbox" data-idx="${idx}" class="row-check" ${checked} style="width:18px;height:18px;" />` +
-                `<span class="badge rank-${escapeHtml(item.importance)}">重要度 ${escapeHtml(item.importance)}</span>` +
-                `<span class="badge badge-cat">${escapeHtml(item.category)}</span>` +
-              `</div>` +
-              `<div style="font-size:12px;color:var(--text-muted);">@${escapeHtml(item.username)} ・ ${escapeHtml(item.posted_at_jst || '')}</div>` +
-            `</div>` +
-            `<p class="topic-title" style="font-size:15px;">${escapeHtml(item.title)}</p>` +
-            `<div style="font-size:14px;">${escapeHtml(item.summary)}</div>` +
-            `${whyHtml}${agentHtml}` +
-            (item.url ? `<div><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="font-size:13px;color:var(--primary);font-weight:600;">元ポストを開く ↗</a></div>` : '') +
-            `</div>`;
-        });
-        html += '</div>';
-        box.innerHTML = html;
-      } else {
-        // カテゴリ別グルーピング
-        const groups = {};
-        entries.forEach((e) => {
-          const c = e.item.category || 'その他';
-          if (!groups[c]) groups[c] = [];
-          groups[c].push(e);
-        });
-        let html = '<div class="cards-grid">';
-        Object.keys(groups).forEach((cat) => {
-          html += `<div style="margin-top:6px;"><h3 style="margin:0 0 8px;font-size:15px;">🏷 ${escapeHtml(cat)}（${groups[cat].length}件）</h3><div class="cards-grid">`;
-          groups[cat].forEach(({ item, idx }) => {
-            const checked = selectedIndices.has(idx) ? 'checked' : '';
-            html += `<div class="topic-card rank-border-${escapeHtml(item.importance)}">` +
-              `<div class="topic-card-top">` +
-                `<label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" data-idx="${idx}" class="row-check" ${checked} /> <span class="badge rank-${escapeHtml(item.importance)}">${escapeHtml(item.importance)}</span> ${escapeHtml(item.title)}</label>` +
-                (item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--primary);">@${escapeHtml(item.username)} ↗</a>` : '') +
-              `</div>` +
-              `<div style="font-size:13.5px;">${escapeHtml(item.summary)}</div>` +
-              `</div>`;
-          });
-          html += '</div></div>';
-        });
-        html += '</div>';
-        box.innerHTML = html;
-      }
+      // 2) 見出し表（スマホ用横スクロールなしアコーディオン ＋ PC用テーブル）
+      const mobileRows = entries.map(({ item, idx }) => {
+        const picked = selectedIndices.has(idx);
+        const whyHtml = item.why_it_matters ? `<div style="margin-top:6px;color:var(--primary);font-size:13px;font-weight:600;">💡 ${escapeHtml(item.why_it_matters)}</div>` : '';
+        return `
+          <div class="compact-row">
+            <div class="compact-row-head" data-toggle-row>
+              <span class="rank-badge rank-${escapeHtml(item.importance)}">${escapeHtml(item.importance)}</span>
+              <div class="compact-title-wrap">
+                <div class="compact-title">${escapeHtml(item.title)}</div>
+                <div class="compact-sub">
+                  <span>${escapeHtml(item.category)}</span>
+                  <span>・</span>
+                  <span>@${escapeHtml(item.username)}</span>
+                </div>
+              </div>
+              <span class="compact-chevron">▾</span>
+            </div>
+            <div class="compact-detail">
+              <div style="line-height:1.65;">${escapeHtml(item.summary)}</div>
+              ${whyHtml}
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+                <button type="button" class="pick-btn ${picked ? 'picked' : ''}" data-pick="${idx}">
+                  ${picked ? '✓ 深掘り選択中' : '＋ 深掘りに追加'}
+                </button>
+                ${item.url ? `<a class="ext-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">元ポストを開く ↗</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
 
-      box.querySelectorAll('.row-check').forEach((cb) => {
-        cb.addEventListener('change', (e) => {
-          const i = Number(e.target.dataset.idx);
-          if (e.target.checked) selectedIndices.add(i);
-          else selectedIndices.delete(i);
-          updateSelectedCount();
-          if (currentView === 'table') renderDigestItems();
+      const pcRows = entries.map(({ item, idx }) => {
+        const picked = selectedIndices.has(idx);
+        return `
+          <tr>
+            <td><span class="rank-badge rank-${escapeHtml(item.importance)}">${escapeHtml(item.importance)}</span></td>
+            <td><span class="cat-tag">${escapeHtml(item.category)}</span></td>
+            <td>
+              <div style="font-weight:800;margin-bottom:4px;">${escapeHtml(item.title)}</div>
+              <div style="color:var(--text-sub);">${escapeHtml(item.summary)}</div>
+            </td>
+            <td style="white-space:nowrap;"><a href="https://x.com/${encodeURIComponent(item.username)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;">@${escapeHtml(item.username)}</a></td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="pick-btn ${picked ? 'picked' : ''}" data-pick="${idx}">${picked ? '✓' : '＋'}</button>
+              ${item.url ? `<a class="ext-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">↗</a>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tableBox.innerHTML = `
+        <div class="compact-table-card">
+          <div class="mobile-accordion-list">${mobileRows}</div>
+          <table class="pc-table">
+            <thead><tr><th>重要度</th><th>カテゴリ</th><th>見出し・要約</th><th>投稿者</th><th>操作</th></tr></thead>
+            <tbody>${pcRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      // イベント束ね
+      document.querySelectorAll('[data-pick]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const i = Number(btn.dataset.pick);
+          if (selectedIndices.has(i)) selectedIndices.delete(i);
+          else selectedIndices.add(i);
+          updatePickBadge();
+          renderDigestViews();
+        });
+      });
+
+      tableBox.querySelectorAll('[data-toggle-row]').forEach((head) => {
+        head.addEventListener('click', () => {
+          head.parentElement.classList.toggle('expanded');
         });
       });
     }
@@ -1273,8 +1440,7 @@
     function renderAccounts() {
       if (!fullConfig) return;
       const all = fullConfig.accounts || [];
-      el('accountCount').textContent = `${all.length}件`;
-      el('accountCountBadge').textContent = String(all.length);
+      el('accNavLabel').textContent = `管理(${all.length})`;
 
       el('optReplies').checked = !!(fullConfig.fetch && fullConfig.fetch.include_replies);
       el('optRetweets').checked = !!(fullConfig.fetch && fullConfig.fetch.include_retweets);
@@ -1283,7 +1449,6 @@
       const catF = el('filterAccCat').value;
       const q = el('searchAcc').value.trim().toLowerCase();
       const listEl = el('accountList');
-      listEl.innerHTML = '';
 
       const filtered = all
         .map((acc, idx) => ({ acc, idx }))
@@ -1295,27 +1460,23 @@
         });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">該当するアカウントがありません。</div>';
+        listEl.innerHTML = '<div class="empty-state">該当するアカウントがありません。</div>';
       } else {
-        filtered.forEach(({ acc, idx }) => {
-          const div = document.createElement('div');
-          div.className = 'account-item';
-          const cat = acc.category || 'その他';
-          div.innerHTML = `
-            <div class="account-main">
-              <p class="account-label">${escapeHtml(acc.label || acc.username)}</p>
-              <div class="account-sub">
-                <a class="account-handle" href="https://x.com/${encodeURIComponent(acc.username)}" target="_blank" rel="noopener">@${escapeHtml(acc.username)}</a>
-                <span class="badge badge-cat" style="font-size:11px;padding:1px 6px;">${escapeHtml(cat)}</span>
+        listEl.innerHTML = filtered.map(({ acc, idx }) => `
+          <div class="acc-item">
+            <div class="acc-info">
+              <p class="acc-name">${escapeHtml(acc.label || acc.username)}</p>
+              <div class="acc-meta">
+                <a href="https://x.com/${encodeURIComponent(acc.username)}" target="_blank" rel="noopener" style="font-size:13px;color:var(--primary);text-decoration:none;">@${escapeHtml(acc.username)}</a>
+                <span class="cat-tag">${escapeHtml(acc.category || 'その他')}</span>
               </div>
             </div>
-            <div style="display:flex;gap:4px;">
-              <button type="button" class="btn btn-ghost btn-icon" data-edit="${idx}" title="編集">✎</button>
-              <button type="button" class="btn btn-danger-ghost btn-icon" data-del="${idx}" title="削除">🗑</button>
+            <div class="acc-actions">
+              <button type="button" class="icon-btn" data-edit="${idx}" aria-label="編集">✎</button>
+              <button type="button" class="icon-btn" data-del="${idx}" style="color:var(--danger);" aria-label="削除">🗑</button>
             </div>
-          `;
-          listEl.appendChild(div);
-        });
+          </div>
+        `).join('');
 
         listEl.querySelectorAll('[data-edit]').forEach((b) => {
           b.addEventListener('click', () => {
@@ -1350,12 +1511,12 @@
         const res = await githubRequest(`/repos/${auth.repo}/contents/${DATA_DIR}/${filename}?ref=${encodeURIComponent(auth.branch)}&_=${Date.now()}`);
         currentDigest = JSON.parse(decodeBase64Utf8(res.content));
         selectedIndices.clear();
-        updateSelectedCount();
-        renderDigestHeader();
-        renderDigestItems();
+        updatePickBadge();
+        rebuildChips();
+        renderDigestViews();
       } catch {
         currentDigest = null;
-        renderDigestItems();
+        renderDigestViews();
       }
     }
 
@@ -1365,7 +1526,7 @@
         el('authModal').classList.add('open');
         return;
       }
-      el('statusSub').textContent = `${auth.repo} と同期中...`;
+      el('inlineStats').textContent = '同期中...';
       try {
         const cfgRes = await githubRequest(`/repos/${auth.repo}/contents/${CONFIG_PATH}?ref=${encodeURIComponent(auth.branch)}&_=${Date.now()}`);
         currentConfigSha = cfgRes.sha;
@@ -1376,81 +1537,55 @@
         originalSnapshot = computeSnapshot(fullConfig);
         renderAccounts();
 
-        // 履歴インデックスの読み込み（存在すれば）
         try {
           const idxRes = await githubRequest(`/repos/${auth.repo}/contents/${DATA_DIR}/history_index.json?ref=${encodeURIComponent(auth.branch)}&_=${Date.now()}`);
           const history = JSON.parse(decodeBase64Utf8(idxRes.content));
           const sel = el('dateSelect');
           sel.innerHTML = '';
-          history.forEach((h, i) => {
+          history.forEach((h) => {
             const opt = document.createElement('option');
             opt.value = h.file;
-            opt.textContent = `${h.date}（厳選${h.curated_count}件 / S:${h.s_count}）${i === 0 ? ' [最新]' : ''}`;
+            opt.textContent = `${h.date} (${h.curated_count}件)`;
             sel.appendChild(opt);
           });
-          if (history.length > 0) {
-            await loadDigestFile(history[0].file);
-          } else {
-            await loadDigestFile('latest_digest.json');
-          }
+          if (history.length > 0) await loadDigestFile(history[0].file);
+          else await loadDigestFile('latest_digest.json');
         } catch {
           await loadDigestFile('latest_digest.json');
         }
-
-        el('statusSub').textContent = `接続中: ${auth.repo}`;
       } catch (err) {
-        el('statusSub').textContent = `エラー: ${err.message}`;
+        el('inlineStats').textContent = '接続エラー';
         showToast(err.message);
       }
     }
 
-    // フィルタ変更イベント
-    ['filterRank', 'filterCategory', 'searchDigest'].forEach((id) => {
-      el(id).addEventListener('input', renderDigestItems);
-      el(id).addEventListener('change', renderDigestItems);
-    });
-    ['filterAccCat', 'searchAcc'].forEach((id) => {
-      el(id).addEventListener('input', renderAccounts);
-      el(id).addEventListener('change', renderAccounts);
-    });
-
+    el('searchDigest').addEventListener('input', renderDigestViews);
+    el('filterAccCat').addEventListener('change', renderAccounts);
+    el('searchAcc').addEventListener('input', renderAccounts);
     el('dateSelect').addEventListener('change', (e) => loadDigestFile(e.target.value));
 
-    // 後続エージェント連携コピー
+    // AI連携ボタン
     el('selectSRankBtn').addEventListener('click', () => {
       if (!currentDigest || !currentDigest.items) return;
       selectedIndices.clear();
-      currentDigest.items.forEach((it, idx) => {
-        if (it.importance === 'S') selectedIndices.add(idx);
-      });
-      updateSelectedCount();
-      renderDigestItems();
+      currentDigest.items.forEach((it, idx) => { if (it.importance === 'S') selectedIndices.add(idx); });
+      updatePickBadge();
+      renderDigestViews();
       showToast(`Sランク ${selectedIndices.size} 件を選択しました`);
     });
 
+    el('clearPickBtn').addEventListener('click', () => {
+      selectedIndices.clear();
+      updatePickBadge();
+      renderDigestViews();
+      showToast('選択をクリアしました');
+    });
+
     el('copyAgentPromptBtn').addEventListener('click', async () => {
-      if (!currentDigest || !currentDigest.items) return;
-      const targets = selectedIndices.size > 0
-        ? Array.from(selectedIndices).map((i) => currentDigest.items[i]).filter(Boolean)
-        : currentDigest.items.filter((i) => i.importance === 'S');
-      if (targets.length === 0) {
-        showToast('対象トピックを1件以上選択してください');
-        return;
-      }
-      const lines = [
-        `以下の X 重要トピック（${targets.length}件）について、一次情報の裏付け・背景・今後の示唆を深掘り調査してレポートにまとめてください。`,
-        '',
-      ];
-      targets.forEach((t, i) => {
-        lines.push(`## ${i + 1}. [${t.importance}|${t.category}] ${t.title}`);
-        lines.push(`- 投稿者: @${t.username} (${t.url})`);
-        lines.push(`- 要約: ${t.summary}`);
-        if (t.why_it_matters) lines.push(`- 注目理由: ${t.why_it_matters}`);
-        if (t.agent_prompt) lines.push(`- 分析指示: ${t.agent_prompt}`);
-        lines.push('');
-      });
-      await navigator.clipboard.writeText(lines.join('\n'));
-      showToast(`🤖 ${targets.length}件分のエージェント分析プロンプトをコピーしました！`);
+      const txt = buildPromptText();
+      if (!txt || txt.startsWith('（')) { showToast('対象トピックがありません'); return; }
+      await navigator.clipboard.writeText(txt);
+      showToast('📋 分析依頼プロンプトをコピーしました！');
     });
 
     el('copyJsonBtn').addEventListener('click', async () => {
@@ -1459,18 +1594,15 @@
         ? Array.from(selectedIndices).map((i) => currentDigest.items[i]).filter(Boolean)
         : currentDigest;
       await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
-      showToast('📦 構造化 JSON をクリップボードにコピーしました！');
+      showToast('📦 JSON をコピーしました！');
     });
 
-    // 個別追加＆一括追加
+    // アカウント追加・一括追加
     el('addForm').addEventListener('submit', (e) => {
       e.preventDefault();
       if (!fullConfig) return;
       const uname = parseXUsername(el('newUsername').value);
-      if (!uname) {
-        showToast('有効な X ユーザーID または URL を入力してください');
-        return;
-      }
+      if (!uname) { showToast('有効な X ID または URL を入力してください'); return; }
       if (fullConfig.accounts.some((a) => a.username.toLowerCase() === uname.toLowerCase())) {
         showToast(`@${uname} は登録済みです`);
         return;
@@ -1483,12 +1615,7 @@
       el('newUsername').value = '';
       el('newLabel').value = '';
       renderAccounts();
-      showToast(`@${uname} を追加しました（下のボタンで保存してください）`);
-    });
-
-    el('toggleBulkBtn').addEventListener('click', () => {
-      const box = el('bulkBox');
-      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      showToast(`@${uname} を追加しました`);
     });
 
     el('runBulkAddBtn').addEventListener('click', () => {
@@ -1496,25 +1623,17 @@
       const lines = el('bulkTextarea').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       const defCat = el('bulkDefaultCat').value;
       let added = 0;
-      let skipped = 0;
       lines.forEach((line) => {
         const parts = line.split(',').map((p) => p.trim());
         const uname = parseXUsername(parts[0]);
-        if (!uname) { skipped++; return; }
-        if (fullConfig.accounts.some((a) => a.username.toLowerCase() === uname.toLowerCase())) {
-          skipped++;
-          return;
-        }
-        fullConfig.accounts.push({
-          username: uname,
-          label: parts[1] || uname,
-          category: parts[2] || defCat,
-        });
+        if (!uname) return;
+        if (fullConfig.accounts.some((a) => a.username.toLowerCase() === uname.toLowerCase())) return;
+        fullConfig.accounts.push({ username: uname, label: parts[1] || uname, category: parts[2] || defCat });
         added++;
       });
       el('bulkTextarea').value = '';
       renderAccounts();
-      showToast(`一括追加: ${added}件追加（重複・無効スキップ: ${skipped}件）`);
+      showToast(`${added} 件まとめて追加しました`);
     });
 
     el('editForm').addEventListener('submit', (e) => {
@@ -1532,7 +1651,6 @@
     });
 
     el('cancelEditBtn').addEventListener('click', () => el('editModal').classList.remove('open'));
-
     el('optReplies').addEventListener('change', (e) => { if (fullConfig) { fullConfig.fetch.include_replies = e.target.checked; updateDirtyState(); } });
     el('optRetweets').addEventListener('change', (e) => { if (fullConfig) { fullConfig.fetch.include_retweets = e.target.checked; updateDirtyState(); } });
     el('optDiscord').addEventListener('change', (e) => { if (fullConfig) { fullConfig.notification.discord_enabled = e.target.checked; updateDirtyState(); } });
@@ -1557,21 +1675,24 @@
         currentConfigSha = res.content.sha;
         originalSnapshot = computeSnapshot(fullConfig);
         updateDirtyState();
-        showToast('✅ GitHub に保存しました！');
+        showToast('✅ 保存・反映しました！');
       } catch (err) {
         showToast(`❌ 保存失敗: ${err.message}`);
       } finally {
         el('saveBtn').disabled = false;
-        el('saveBtn').textContent = 'GitHub に保存して反映';
+        el('saveBtn').textContent = '保存して反映';
       }
     });
 
     el('discardBtn').addEventListener('click', () => loadAllFromGitHub());
     el('reloadBtn').addEventListener('click', () => loadAllFromGitHub());
 
+    // 収集実行モーダル
+    el('openRunModalBtn').addEventListener('click', () => el('runModal').classList.add('open'));
+    el('closeRunModalBtn').addEventListener('click', () => el('runModal').classList.remove('open'));
     el('runNowBtn').addEventListener('click', async () => {
       const auth = getAuth();
-      if (!auth) { el('authModal').classList.add('open'); return; }
+      if (!auth) { el('runModal').classList.remove('open'); el('authModal').classList.add('open'); return; }
       const hours = el('dispatchHours').value;
       el('runNowBtn').disabled = true;
       el('runNowBtn').textContent = '起動中...';
@@ -1581,15 +1702,17 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ref: auth.branch, inputs: { lookback_hours: String(hours) } }),
         });
-        showToast('🚀 収集・要約を開始しました！約20〜30秒後に「↻」を押すと最新ダイジェストが反映されます');
+        el('runModal').classList.remove('open');
+        showToast('🚀 開始しました！約30秒後に「↻」で最新化されます');
       } catch (err) {
         showToast(`❌ 起動失敗: ${err.message}`);
       } finally {
         el('runNowBtn').disabled = false;
-        el('runNowBtn').textContent = '🚀 今すぐ収集・要約を実行';
+        el('runNowBtn').textContent = '実行する';
       }
     });
 
+    // 認証モーダル
     el('openAuthBtn').addEventListener('click', () => {
       const auth = getAuth();
       if (auth) {
@@ -1601,8 +1724,10 @@
     });
     el('closeAuthBtn').addEventListener('click', () => el('authModal').classList.remove('open'));
     el('clearAuthBtn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY);
-      location.reload();
+      if (confirm('保存された接続情報を消去しますか？')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
     });
     el('authForm').addEventListener('submit', async (e) => {
       e.preventDefault();
